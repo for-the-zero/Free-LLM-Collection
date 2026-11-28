@@ -60,26 +60,24 @@
         "models": {
           "deepseek-flash": {
             "thinking": [
+              "none",
               "low",
               "high",
               "max"
             ],
             "ctx_length": 1048576,
-            "max_tokens": 393216,
+            "max_tokens": 65536,
             "vision": true,
             "video": false,
             "audio": false
           },
           "deepseek-v4-pro": {
             "thinking": [
-              "none",
-              "low",
-              "medium",
               "high",
               "max"
             ],
-            "ctx_length": 1000000,
-            "max_tokens": 384000,
+            "ctx_length": 1048576,
+            "max_tokens": 65536,
             "vision": false,
             "video": false,
             "audio": false
@@ -95,10 +93,7 @@
     "groups": [
       {
         "ratelimits": {
-          "unknown": true,
-          "ex_limits_zh": "并发 1",
-          "ex_limits_en": "1 concurrent request",
-          "shared": true
+          "unknown": true
         },
         "models": {
           "GLM-4.6V-Flash": {
@@ -146,36 +141,29 @@
             "audio": false
           },
           "deepseek-v3.2": {
-            "thinking": [
-              "on"
-            ],
-            "ctx_length": 128000,
-            "max_tokens": 128000,
+            "thinking": [],
+            "ctx_length": 163840,
+            "max_tokens": 65536,
             "vision": false,
             "video": false,
             "audio": false
           },
           "deepseek-v4-pro": {
             "thinking": [
-              "none",
-              "low",
-              "medium",
               "high",
               "max"
             ],
-            "ctx_length": 1000000,
-            "max_tokens": 384000,
+            "ctx_length": 1048576,
+            "max_tokens": 65536,
             "vision": false,
             "video": false,
             "audio": false
           },
           "deepseek-v4.1-flash": {
             "thinking": [
-              "none",
               "low",
               "medium",
-              "high",
-              "max"
+              "high"
             ],
             "ctx_length": 1048576,
             "max_tokens": 393216,
@@ -185,14 +173,12 @@
           },
           "deepseek-v4.1-flash-1017": {
             "thinking": [
-              "none",
               "low",
               "medium",
-              "high",
-              "max"
+              "high"
             ],
             "ctx_length": 1048576,
-            "max_tokens": 393216,
+            "max_tokens": 384000,
             "vision": true,
             "video": false,
             "audio": false
@@ -278,7 +264,6 @@
           },
           "gpt-5.1": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high"
@@ -291,11 +276,7 @@
           },
           "gpt-5.2": {
             "thinking": [
-              "none",
-              "low",
-              "medium",
-              "high",
-              "xhigh"
+              "on"
             ],
             "ctx_length": 400000,
             "max_tokens": 128000,
@@ -305,11 +286,9 @@
           },
           "gpt-5.4": {
             "thinking": [
-              "none",
               "low",
               "medium",
-              "high",
-              "max"
+              "high"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
@@ -323,7 +302,7 @@
               "low",
               "medium",
               "high",
-              "max"
+              "xhigh"
             ],
             "ctx_length": 400000,
             "max_tokens": 128000,
@@ -337,7 +316,7 @@
               "low",
               "medium",
               "high",
-              "max"
+              "xhigh"
             ],
             "ctx_length": 400000,
             "max_tokens": 128000,
@@ -347,11 +326,7 @@
           },
           "gpt-5.5": {
             "thinking": [
-              "none",
-              "low",
-              "medium",
-              "high",
-              "max"
+              "on"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
@@ -361,10 +336,10 @@
           },
           "gpt-5.6-luna": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -375,10 +350,10 @@
           },
           "gpt-5.6-sol": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -389,10 +364,10 @@
           },
           "gpt-5.6-terra": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -403,10 +378,10 @@
           },
           "gpt-6-astra": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -417,10 +392,10 @@
           },
           "gpt-6-luna": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -431,10 +406,10 @@
           },
           "gpt-6-sol": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -445,10 +420,10 @@
           },
           "gpt-6.1-sol": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -459,10 +434,10 @@
           },
           "gpt-6.1-terra": {
             "thinking": [
-              "none",
               "low",
               "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -473,11 +448,9 @@
           },
           "gpt-6.2-astra": {
             "thinking": [
-              "none",
               "low",
               "medium",
-              "high",
-              "max"
+              "high"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
@@ -487,11 +460,9 @@
           },
           "gpt-6.2-sol": {
             "thinking": [
-              "none",
               "low",
               "medium",
-              "high",
-              "max"
+              "high"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
@@ -992,13 +963,11 @@
         "models": {
           "gemini-3.1-flash-lite-preview": {
             "thinking": [
-              "none",
-              "minimal",
               "low",
               "medium",
               "high"
             ],
-            "ctx_length": 1048576,
+            "ctx_length": 1000000,
             "max_tokens": 65536,
             "vision": true,
             "video": true,
@@ -1170,16 +1139,14 @@
           },
           "kimi-k3.1-pro": {
             "thinking": [
-              "none",
               "low",
-              "medium",
               "high",
               "max"
             ],
             "ctx_length": 1048576,
             "max_tokens": 1048576,
-            "vision": true,
-            "video": true,
+            "vision": false,
+            "video": false,
             "audio": false
           },
           "minimaxai/minimax-m3.1-flash": {
@@ -1191,9 +1158,9 @@
               "xhigh",
               "max"
             ],
-            "ctx_length": 1000000,
-            "max_tokens": 512000,
-            "vision": false,
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
+            "vision": true,
             "video": false,
             "audio": false
           },
@@ -1223,10 +1190,10 @@
           },
           "nvidia/nemotron-3-ultra-550b-a55b": {
             "thinking": [
-              "on"
+              "toggle"
             ],
-            "ctx_length": 512288,
-            "max_tokens": 65536,
+            "ctx_length": 262144,
+            "max_tokens": 262144,
             "vision": false,
             "video": false,
             "audio": false
@@ -1241,27 +1208,22 @@
           },
           "nvidia/nemotron-3.5-lightning-30b-a3b": {
             "thinking": [
-              "none",
-              "low",
-              "medium",
-              "high"
+              "toggle"
             ],
             "ctx_length": 262144,
-            "max_tokens": 32768,
+            "max_tokens": 262144,
             "vision": false,
             "video": false,
             "audio": false
           },
           "nvidia/nemotron-3.5-super-vl-120b-a12b": {
             "thinking": [
-              "none",
-              "medium",
-              "high"
+              "toggle"
             ],
-            "ctx_length": 262144,
-            "max_tokens": 16384,
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
             "vision": true,
-            "video": true,
+            "video": false,
             "audio": false
           },
           "zen-bolt": {
@@ -1307,25 +1269,19 @@
         "models": {
           "deepseek-ai/DeepSeek-V4.1-Flash": {
             "thinking": [
-              "none",
-              "low",
-              "high",
-              "max"
+              "toggle"
             ],
-            "ctx_length": 1000000,
-            "max_tokens": 384000,
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
             "vision": true,
             "video": false,
             "audio": false
           },
           "inclusionAI/Ling-3.1-flash": {
             "thinking": [
-              "none",
-              "low",
-              "medium",
-              "high"
+              "toggle"
             ],
-            "ctx_length": 262144,
+            "ctx_length": 1000000,
             "max_tokens": 32768,
             "vision": false,
             "video": false,
@@ -1340,7 +1296,7 @@
             ],
             "ctx_length": 131072,
             "max_tokens": 131072,
-            "vision": false,
+            "vision": true,
             "video": false,
             "audio": false
           },
@@ -1358,25 +1314,22 @@
           },
           "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4": {
             "thinking": [
-              "low",
-              "medium",
-              "high",
-              "xhigh"
+              "toggle"
             ],
-            "ctx_length": 262144,
-            "max_tokens": 4096,
+            "ctx_length": 1048576,
+            "max_tokens": 8192,
             "vision": true,
-            "video": true,
+            "video": false,
             "audio": false
           },
           "Qwen/Qwen3.8-27B": {
             "thinking": [
-              "on"
+              "toggle"
             ],
-            "ctx_length": 1048576,
-            "max_tokens": 65536,
+            "ctx_length": 262144,
+            "max_tokens": 262144,
             "vision": true,
-            "video": true,
+            "video": false,
             "audio": false
           },
           "Qwen/Qwen3.8-Flash-Next": {
@@ -1386,33 +1339,32 @@
               "xhigh"
             ],
             "ctx_length": 262144,
-            "max_tokens": 64000,
+            "max_tokens": 131072,
             "vision": true,
-            "video": true,
+            "video": false,
             "audio": false
           },
           "xingchen-agi/xing4.0-29b-a4b:free": null,
           "zai-org/GLM-5.3": {
             "thinking": [
               "low",
-              "high"
+              "high",
+              "max"
             ],
-            "ctx_length": 262144,
-            "max_tokens": 131072,
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
             "vision": false,
             "video": false,
             "audio": false
           },
           "zai-org/GLM-5.3-Flash": {
             "thinking": [
-              "low",
-              "high",
-              "max"
+              "on"
             ],
-            "ctx_length": 262000,
-            "max_tokens": 131000,
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
             "vision": true,
-            "video": true,
+            "video": false,
             "audio": false
           }
         }
@@ -2083,6 +2035,115 @@
     ]
   },
   {
+    "name": "Onomeo",
+    "website": "https://onomeo.com",
+    "api": "https://onomeo.com/v1",
+    "ex_tip_zh": "请求中会注入文本",
+    "ex_tip_en": "Text is injected into requests",
+    "groups": [
+      {
+        "ratelimits": {
+          "unknown": true,
+          "ex_limits_zh": "所有账号共用 5 小时额度",
+          "ex_limits_en": "All accounts share a 5-hour quota",
+          "shared": true
+        },
+        "models": {
+          "auto": {
+            "thinking": [],
+            "ctx_length": 262144,
+            "max_tokens": 64000,
+            "vision": false,
+            "video": false,
+            "audio": false
+          },
+          "deepseek-v4.1-flash": {
+            "thinking": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "ctx_length": 1048576,
+            "max_tokens": 393216,
+            "vision": true,
+            "video": false,
+            "audio": false
+          },
+          "gemma-4-31b": {
+            "thinking": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "ctx_length": 262144,
+            "max_tokens": 32768,
+            "vision": true,
+            "video": false,
+            "audio": false
+          },
+          "glm-4.7-flash": {
+            "thinking": [
+              "on"
+            ],
+            "ctx_length": 203000,
+            "max_tokens": 203000,
+            "vision": false,
+            "video": false,
+            "audio": false
+          },
+          "glm-5.3": {
+            "thinking": [
+              "low",
+              "high",
+              "max"
+            ],
+            "ctx_length": 131072,
+            "max_tokens": 131072,
+            "vision": false,
+            "video": false,
+            "audio": false
+          },
+          "gpt-6-luna": {
+            "thinking": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "ctx_length": 1050000,
+            "max_tokens": 128000,
+            "vision": true,
+            "video": false,
+            "audio": false
+          },
+          "llama-4-scout": {
+            "thinking": [],
+            "ctx_length": 131072,
+            "max_tokens": 8192,
+            "vision": true,
+            "video": false,
+            "audio": false
+          },
+          "qwen3.8-27b": {
+            "thinking": [
+              "on"
+            ],
+            "ctx_length": 262144,
+            "max_tokens": 262144,
+            "vision": true,
+            "video": false,
+            "audio": false
+          }
+        }
+      }
+    ]
+  },
+  {
     "name": "OpenCode Console",
     "website": "https://opencode.ai/v2/docs/console/models/#free-models",
     "api": "https://opencode.ai/inference/openai/v1",
@@ -2512,6 +2573,92 @@
     ]
   },
   {
+    "name": "RunCrate",
+    "website": "https://www.runcrate.ai",
+    "api": "https://api.runcrate.ai/v1",
+    "groups": [
+      {
+        "ratelimits": {
+          "ex_limits_zh": "动态调整",
+          "ex_limits_en": "Dynamic",
+          "shared": true
+        },
+        "models": {
+          "deepseek-ai/DeepSeek-V4.1-Flash": {
+            "thinking": [
+              "none",
+              "low",
+              "high",
+              "max"
+            ],
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
+            "vision": true,
+            "video": false,
+            "audio": false
+          },
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+            "thinking": [
+              "none",
+              "low",
+              "high",
+              "max"
+            ],
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
+            "vision": true,
+            "video": false,
+            "audio": false
+          },
+          "openai/gpt-oss-120b": {
+            "thinking": [
+              "on"
+            ],
+            "ctx_length": 131072,
+            "max_tokens": 117964,
+            "vision": false,
+            "video": false,
+            "audio": false
+          },
+          "Qwen/Qwen3.8-Flash": {
+            "thinking": [
+              "toggle"
+            ],
+            "ctx_length": 1000000,
+            "max_tokens": 1000000,
+            "vision": false,
+            "video": false,
+            "audio": false
+          },
+          "zai-org/GLM-5.3": {
+            "thinking": [
+              "low",
+              "high",
+              "max"
+            ],
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
+            "vision": false,
+            "video": false,
+            "audio": false
+          },
+          "zai-org/GLM-5.3-Flash": {
+            "thinking": [
+              "low",
+              "high",
+              "max"
+            ],
+            "ctx_length": 1048576,
+            "max_tokens": 1048576,
+            "vision": true,
+            "video": false,
+            "audio": false
+          }
+        }
+      }
+    ]
+  },
+  {
     "name": "SenseNova",
     "website": "https://platform.sensenova.cn",
     "api": "https://token.sensenova.cn/v1",
@@ -2617,13 +2764,10 @@
           "nemotron-3-nano-omni": {
             "thinking": [
               "none",
-              "low",
-              "medium",
-              "high",
-              "max"
+              "high"
             ],
-            "ctx_length": 131072,
-            "max_tokens": 20480,
+            "ctx_length": 256000,
+            "max_tokens": 65536,
             "vision": true,
             "video": true,
             "audio": true
@@ -2729,6 +2873,51 @@
             ],
             "ctx_length": 256000,
             "max_tokens": 256000,
+            "vision": false,
+            "video": false,
+            "audio": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Z.AI",
+    "website": "https://z.ai",
+    "api": "https://api.z.ai/api/paas/v4",
+    "groups": [
+      {
+        "ratelimits": {
+          "unknown": true,
+          "shared": true
+        },
+        "models": {
+          "glm-4.5-flash": {
+            "thinking": [
+              "toggle"
+            ],
+            "ctx_length": 131072,
+            "max_tokens": 98304,
+            "vision": false,
+            "video": false,
+            "audio": false
+          },
+          "glm-4.6v-flash": {
+            "thinking": [
+              "toggle"
+            ],
+            "ctx_length": 128000,
+            "max_tokens": 32768,
+            "vision": true,
+            "video": true,
+            "audio": false
+          },
+          "glm-4.7-flash": {
+            "thinking": [
+              "toggle"
+            ],
+            "ctx_length": 200000,
+            "max_tokens": 131072,
             "vision": false,
             "video": false,
             "audio": false

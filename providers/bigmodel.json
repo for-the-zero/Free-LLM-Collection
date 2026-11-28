@@ -6,10 +6,7 @@
     {
       "type": "manual_quick_ref",
       "ratelimits": {
-        "unknown": true,
-        "ex_limits_zh": "并发 1",
-        "ex_limits_en": "1 concurrent request",
-        "shared": true
+        "unknown": true
       },
       "models": {
         "GLM-4.7-Flash": "zhipuai/glm-4.7-flash",

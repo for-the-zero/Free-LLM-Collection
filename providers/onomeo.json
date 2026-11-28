@@ -1,0 +1,17 @@
+{
+  "name": "Onomeo",
+  "website": "https://onomeo.com",
+  "api": "https://onomeo.com/v1",
+  "ex_tip_zh": "请求中会注入文本",
+  "ex_tip_en": "Text is injected into requests",
+  "groups": {
+    "type": "apiget",
+    "ratelimits": {
+      "unknown": true,
+      "ex_limits_zh": "所有账号共用 5 小时额度",
+      "ex_limits_en": "All accounts share a 5-hour quota",
+      "shared": true
+    },
+    "keyref": "ONOMEO_KEY"
+  }
+}

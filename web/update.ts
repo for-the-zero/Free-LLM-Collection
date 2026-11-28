@@ -137,12 +137,7 @@ async function findModeldata(id: string, providerName?: string): Promise<ModelsI
     return toModeldata(index.get(normalize(id)) ?? index.get(normalize(stripProviderPrefix(id))));
 }
 
-function toIds(value: unknown): string[] {
-    if (!Array.isArray(value)) return [];
-    return value
-        .map(item => typeof item === "string" ? item : (item as { id?: unknown })?.id)
-        .filter((id): id is string => typeof id === "string" && id.length > 0);
-}
+
 
 function uniqueSorted(ids: string[]) {
     return [...new Set(ids)].sort((a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" }));
@@ -183,7 +178,11 @@ async function fromApi(provider: ProviderFileType, models: Extract<ProviderFileT
 
     const body: any = await res.json();
     const matched = models.model_id_regex_match ? new RegExp(models.model_id_regex_match) : undefined;
-    const ids = uniqueSorted(toIds(body?.data ?? body?.models ?? body).filter(id => !matched || matched.test(id)));
+    const ids = uniqueSorted((body?.data ?? body?.models ?? body)
+        .filter((model: any) => typeof model === "string" || model?.free_tier !== false)
+        .map((model: any) => typeof model === "string" ? model : model?.id)
+        .filter((id: unknown): id is string => typeof id === "string" && id.length > 0)
+        .filter(id => !matched || matched.test(id)));
 
     // match_modelsdev_modeldata 的第一个捕获组是 models.dev 的模型 key，其余情况直接用原 id 反查
     const lookup = models.match_modelsdev_modeldata ? new RegExp(models.match_modelsdev_modeldata) : undefined;

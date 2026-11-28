@@ -55,7 +55,7 @@
 ### [Bigmodel](https://bigmodel.cn)
 
 - **API:** [https://open.bigmodel.cn/api/paas/v4/](https://open.bigmodel.cn/api/paas/v4/)
-- **Rate Limits:** 1 concurrent request
+- **Rate Limits:** Unknown
 - **Models:**
   - `GLM-4.6V-Flash`
   - `GLM-4.7-Flash`
@@ -311,6 +311,21 @@
   - `stepfun-ai/step-5-preview`
   - `z-ai/glm-5.3-flash`
 
+### [Onomeo](https://onomeo.com)
+
+- **API:** [https://onomeo.com/v1](https://onomeo.com/v1)
+- **Rate Limits:** All accounts share a 5-hour quota
+- **Tip:** 请求中会注入文本 / Text is injected into requests
+- **Models:**
+  - `auto`
+  - `deepseek-v4.1-flash`
+  - `gemma-4-31b`
+  - `glm-4.7-flash`
+  - `glm-5.3`
+  - `gpt-6-luna`
+  - `llama-4-scout`
+  - `qwen3.8-27b`
+
 ### [OpenCode Console](https://opencode.ai/v2/docs/console/models/#free-models)
 
 - **API:** [https://opencode.ai/inference/openai/v1](https://opencode.ai/inference/openai/v1)
@@ -366,6 +381,18 @@
   - `nemotron-3-ultra-550b-a55b`
   - `nemotron-3.5-lightning-30b-a3b`
 
+### [RunCrate](https://www.runcrate.ai)
+
+- **API:** [https://api.runcrate.ai/v1](https://api.runcrate.ai/v1)
+- **Rate Limits:** Dynamic
+- **Models:**
+  - `deepseek-ai/DeepSeek-V4.1-Flash`
+  - `deepseek-ai/DeepSeek-V4.1-Flash-1017`
+  - `openai/gpt-oss-120b`
+  - `Qwen/Qwen3.8-Flash`
+  - `zai-org/GLM-5.3`
+  - `zai-org/GLM-5.3-Flash`
+
 ### [SenseNova](https://platform.sensenova.cn)
 
 - **API:** [https://token.sensenova.cn/v1](https://token.sensenova.cn/v1)
@@ -398,6 +425,15 @@
   - `reflection/beam`
   - `reflection/beam-free`
   - `stealth/glyph-cluster`
+
+### [Z.AI](https://z.ai)
+
+- **API:** [https://api.z.ai/api/paas/v4](https://api.z.ai/api/paas/v4)
+- **Rate Limits:** Unknown
+- **Models:**
+  - `glm-4.5-flash`
+  - `glm-4.6v-flash`
+  - `glm-4.7-flash`
 
 ### [讯飞星火](https://console.xfyun.cn/)
 
@@ -437,17 +473,20 @@
 | `providers/modelscope.json` | API 请求 / api | ModelScope（已停用 / disabled） |
 | `providers/novai.json` | 手动引用 models.dev / manual ref | NovAI |
 | `providers/nvidia.json` | models.dev | NVIDIA NIM |
+| `providers/onomeo.json` | API 请求 / api | Onomeo |
 | `providers/opencode.ts` | JS/TS 代码 / code | OpenCode Console |
 | `providers/openrouter.json` | models.dev | OpenRouter |
 | `providers/orcarouter.json` | models.dev | OrcaRouter |
 | `providers/poolside.json` | models.dev | Poolside（已停用 / disabled） |
 | `providers/requesty.json` | models.dev | Requesty |
+| `providers/runcrate.ts` | JS/TS 代码 / code | RunCrate |
 | `providers/sensenova.ts` | JS/TS 代码 / code | SenseNova |
 | `providers/siliconflow.json` | 手动引用 models.dev / manual ref | 硅基流动 / SiliconFlow（已停用 / disabled） |
 | `providers/vercel.json` | models.dev | Vercel AI Gateway |
 | `providers/xfyun.json` | 手动管理 / manual | 讯飞星火 |
+| `providers/zai.json` | models.dev | Z.AI |
 
-**`.env` 键 / keys:** `AIBBS_KEY` / `CHATANYWHERE_KEY` / `COHERE_KEY` / `FREEAIAPIKEY_KEY` / `HANZO_KEY` / `KILO_KEY` / `MODELSCOPE_KEY` / `OPENCODE_KEY` / `SENSENOVA_KEY`
+**`.env` 键 / keys:** `AIBBS_KEY` / `CHATANYWHERE_KEY` / `COHERE_KEY` / `FREEAIAPIKEY_KEY` / `HANZO_KEY` / `KILO_KEY` / `MODELSCOPE_KEY` / `ONOMEO_KEY` / `OPENCODE_KEY` / `RUNCRATE_KEY` / `SENSENOVA_KEY`
 
 <!-- FILEINFO_END -->
 

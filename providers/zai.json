@@ -1,0 +1,14 @@
+{
+  "name": "Z.AI",
+  "website": "https://z.ai",
+  "api": "https://api.z.ai/api/paas/v4",
+  "groups": {
+    "type": "modelsdev",
+    "ratelimits": {
+      "unknown": true,
+      "shared": true
+    },
+    "provider_name_regex_match": "^zai$",
+    "price_io_0": true
+  }
+}
