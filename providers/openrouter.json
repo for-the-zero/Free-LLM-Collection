@@ -2,11 +2,15 @@
   "name": "OpenRouter",
   "website": "https://openrouter.ai/models",
   "api": "https://openrouter.ai/api/v1",
-  "models": {
+  "groups": {
     "type": "modelsdev",
-    "ratelimits": { "rpm": 20, "rpd": 50, "shared": false },
+    "ratelimits": {
+      "rpm": 20,
+      "rpd": 50,
+      "shared": false
+    },
     "provider_name_regex_match": "^openrouter$",
     "model_id_regex_exclude": "(^openrouter/(?!free$)|google/lyria)",
-    "prize_io_0": true
+    "price_io_0": true
   }
 }

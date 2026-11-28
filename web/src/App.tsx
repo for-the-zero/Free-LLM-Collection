@@ -14,7 +14,7 @@ import { M3eTooltip } from "@m3e/react/tooltip";
 import flcJson from "../../flc.json";
 import { M3eSnackbar } from "@m3e/react/snackbar";
 
-const providers = flcJson as FlcjsonType;
+const providers = flcJson as unknown as FlcjsonType;
 
 const RATE_UNITS: [keyof RateLimits, string][] = [
     ["rps", "RPS"], ["tps", "TPS"],
@@ -78,14 +78,14 @@ function ProviderCard({ provider, index, isZh, needles }: { provider: FlcjsonTyp
                     <M3eTooltip htmlFor={`copy-${index}`}>BaseURL</M3eTooltip>
                 </M3eButtonGroup>
             </div>
-            {provider.models.map((group, groupIndex) => (
+            {provider.groups.map((group, groupIndex) => (
                 <div key={groupIndex} className="flex flex-col gap-1">
                     <M3eDivider className="mt-2 mb-2"/>
                     <M3eHeading variant="label" size="large" className="truncate text-(--md-sys-color-on-surface-variant)">
                         {`${isZh ? (group.ratelimits.shared ? '共享限制' : '非共享限制') : (group.ratelimits.shared ? 'Shared limits' : 'Non-shared limits')}: ${limitsText(group.ratelimits, isZh)}`}
                     </M3eHeading>
                     <div>
-                        {group.ids.map(id => (
+                        {Object.keys(group.models).map(id => (
                             <M3eAssistChip key={id} className="mr-1 mb-1 max-w-full" onClick={() => copy(id)}>
                                 <M3eIcon slot="icon" name={needles.length > 0 && containsAll(tokens(id, false), needles) ? "check" : "neurology"}></M3eIcon>{id}
                             </M3eAssistChip>
@@ -132,8 +132,8 @@ export function App() {
             .filter(({ provider }) => {
                 if (needles.length === 0) return true;
                 if (containsAll(tokens(provider.name, true), needles)) return true;
-                return provider.models.some(group =>
-                    group.ids.some(id => containsAll(tokens(id, false), needles))
+                return provider.groups.some(group =>
+                    Object.keys(group.models).some(id => containsAll(tokens(id, false), needles))
                 );
             });
     }, [needles]);
@@ -206,7 +206,9 @@ export function App() {
                         '可通过Issue/PR进行投稿，允许个人公益站/中转站投稿'
                     ]
                     : [
-                        'This is a collection of free GPT-like Language Model(LLM) API, aiming to find a way to use free GPT-like LLM API.\n',
+                        'This is a collection of free GPT-like Language Model(LLM) API collected by',
+                        <a href="https://ftz.is-a.dev/" target="_blank">for_the_zero</a>,
+                        '\nAiming to find a way to use free GPT-like LLM API.\n',
                         'Requirements:\n',
                         '1. Long-term free use\n',
                         '2. Non-one-time quota\n',

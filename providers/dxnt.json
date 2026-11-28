@@ -2,11 +2,22 @@
   "name": "Token平台 / DXNT",
   "website": "https://www.dxnt.com/free",
   "api": "https://www.dxnt.com/v1",
-  "models": [
+  "groups": [
     {
-      "ratelimits": { "unknown": true, "ex_limits_zh": "每日 100+ 次免费调用", "ex_limits_en": "100+ free calls per day", "shared": true },
-      "ids": ["glm-4.7-flash", "Qwen3.8-27B", "qwen3-vl-30b-a3b", "nemotron-3-nano-omni", "gemma4-26b-a4b"],
-      "ellipsis": false
+      "type": "manual_quick_ref",
+      "ratelimits": {
+        "unknown": true,
+        "ex_limits_zh": "每日 100+ 次免费调用",
+        "ex_limits_en": "100+ free calls per day",
+        "shared": true
+      },
+      "models": {
+        "Qwen3.8-27B": "huggingface/Qwen/Qwen3.8-27B",
+        "gemma4-26b-a4b": "google/gemma-4-26b-a4b-it",
+        "glm-4.7-flash": "zhipuai/glm-4.7-flash",
+        "nemotron-3-nano-omni": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "qwen3-vl-30b-a3b": "alibaba/qwen3-vl-30b-a3b"
+      }
     }
   ]
 }

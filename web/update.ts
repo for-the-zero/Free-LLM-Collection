@@ -44,6 +44,99 @@ async function loadEnv() {
     return env;
 }
 
+/* models.dev：api.json 是 { providerKey: { id, name, models: { id: model } } } */
+type DevModel = {
+    id?: string;
+    name?: string;
+    type?: string;
+    reasoning?: boolean;
+    reasoning_options?: { type: string; values?: string[] }[];
+    modalities?: { input?: string[]; output?: string[] };
+    limit?: { context?: number; output?: number };
+    cost?: { input?: number; output?: number };
+    canonical_model_id?: string;
+};
+type DevProvider = { id: string; name: string; models: Record<string, DevModel> };
+
+let devPromise: Promise<Record<string, DevProvider>> | null = null;
+function getModelsDev() {
+    devPromise ??= fetch(modelsDevUrl).then(res => {
+        if (!res.ok) throw new Error(`models.dev returned ${res.status}`);
+        return res.json() as Promise<Record<string, DevProvider>>;
+    });
+    return devPromise;
+}
+
+// models.dev 的 id 有 `provider/model`、`:free`、大小写与分隔符差异，统一归一化后反查
+const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+const stripProviderPrefix = (id: string) => id.replace(/^[^/]+\//, "");
+
+// 同一归一化 key 命中多个不同模型时保留先出现的（provider 顺序稳定），不做猜测
+let indexPromise: Promise<Map<string, DevModel>> | null = null;
+function getModelIndex() {
+    indexPromise ??= getModelsDev().then(all => {
+        const index = new Map<string, DevModel>();
+        const add = (key: string, model: DevModel) => {
+            if (key && !index.has(key)) index.set(key, model);
+        };
+        for (const provider of Object.values(all)) {
+            for (const [id, model] of Object.entries(provider.models ?? {})) {
+                add(normalize(id), model);
+                if (model.canonical_model_id) add(normalize(model.canonical_model_id), model);
+            }
+        }
+        return index;
+    });
+    return indexPromise;
+}
+
+function findProvider(all: Record<string, DevProvider>, name: string) {
+    const wanted = name.toLowerCase();
+    return Object.values(all).find(provider => provider.id.toLowerCase() === wanted || provider.name.toLowerCase() === wanted);
+}
+
+function thinkingOf(model: DevModel): string[] {
+    if (!model.reasoning) return [];
+    const options = model.reasoning_options ?? [];
+    const levels = [...new Set(options.filter(option => option.type === "effort").flatMap(option => option.values ?? []))];
+    if (levels.length) return levels;
+    // toggle = 只能开关思考；无 reasoning_options = 支持思考但不分档
+    return options.some(option => option.type === "toggle") ? ["toggle"] : ["on"];
+}
+
+function toModeldata(model?: DevModel): ModelsInGroup[string] {
+    if (!model) return null;
+    const input = model.modalities?.input ?? [];
+    return {
+        thinking: thinkingOf(model),
+        ctx_length: model.limit?.context ?? 0,
+        max_tokens: model.limit?.output ?? 0,
+        vision: input.includes("image"),
+        video: input.includes("video"),
+        audio: input.includes("audio"),
+    };
+}
+
+async function findModeldata(id: string, providerName?: string): Promise<ModelsInGroup[string]> {
+    if (!id) return null;
+    const all = await getModelsDev();
+    const scoped = providerName ? findProvider(all, providerName) : undefined;
+    const slash = id.indexOf("/");
+    const prefixed = slash > 0 ? findProvider(all, id.slice(0, slash)) : undefined;
+    const provider = scoped ?? prefixed;
+    const rest = prefixed && !scoped ? id.slice(slash + 1) : id;
+    if (provider) {
+        if (provider.models[rest]) return toModeldata(provider.models[rest]);
+        const wanted = normalize(rest);
+        for (const model of Object.values(provider.models ?? {})) {
+            if (normalize(model.id ?? "") === wanted || normalize(model.canonical_model_id ?? "") === wanted) return toModeldata(model);
+        }
+        if (scoped) return null;
+    }
+    const index = await getModelIndex();
+    return toModeldata(index.get(normalize(id)) ?? index.get(normalize(stripProviderPrefix(id))));
+}
+
 function toIds(value: unknown): string[] {
     if (!Array.isArray(value)) return [];
     return value
@@ -51,89 +144,90 @@ function toIds(value: unknown): string[] {
         .filter((id): id is string => typeof id === "string" && id.length > 0);
 }
 
-function applyRegex(ids: string[], pattern?: string) {
-    if (!pattern) return ids;
-    const re = new RegExp(pattern);
-    return ids.filter(id => re.test(id));
-}
-
 function uniqueSorted(ids: string[]) {
     return [...new Set(ids)].sort((a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" }));
 }
 
-let modelsDevPromise: Promise<Record<string, any>> | null = null;
-function getModelsDev() {
-    modelsDevPromise ??= fetch(modelsDevUrl).then(res => {
-        if (!res.ok) throw new Error(`models.dev returned ${res.status}`);
-        return res.json() as Promise<Record<string, any>>;
-    });
-    return modelsDevPromise;
-}
-
-async function fromModelsDev(provider: ProviderFileType, models: ModelsToGet & { type: "modelsdev" }) {
+async function fromModelsDev(models: Extract<ProviderFileType["groups"], { type: "modelsdev" }>) {
     const all = await getModelsDev();
     const re = new RegExp(models.provider_name_regex_match, "i");
-    const ids: string[] = [];
+    const group: ModelsInGroup = {};
 
     for (const [key, entry] of Object.entries(all)) {
-        if (!re.test(key) && !re.test(entry?.name ?? "")) continue;
-        for (const [id, model] of Object.entries<any>(entry.models ?? {})) {
-            const input: string[] = model?.modalities?.input ?? [];
-            const output: string[] = model?.modalities?.output ?? [];
+        if (!re.test(key) && !re.test(entry.name ?? "")) continue;
+        for (const [id, model] of Object.entries(entry.models ?? {})) {
+            const input = model.modalities?.input ?? [];
+            const output = model.modalities?.output ?? [];
             if (!input.includes("text") || !output.includes("text")) continue;
-            if (model?.type && model.type !== "chat") continue;
+            if (model.type && model.type !== "chat") continue;
             // 免费判定必须有明确的 0 价，缺失 cost 的不算免费（多为路由/元模型）
-            if (models.prize_io_0 && !(model?.cost?.input === 0 && model?.cost?.output === 0)) continue;
+            if (models.price_io_0 && !(model.cost?.input === 0 && model.cost?.output === 0)) continue;
             if (models.model_id_regex_match && !new RegExp(models.model_id_regex_match).test(id)) continue;
             if (models.model_id_regex_exclude && new RegExp(models.model_id_regex_exclude).test(id)) continue;
-            ids.push(id);
+            group[id] = toModeldata(model);
         }
     }
 
-    return uniqueSorted(ids);
+    return group;
 }
 
-async function fromApi(provider: ProviderFileType, models: ModelsToGet & { type: "apiget" }, env: Record<string, string>) {
+async function fromApi(provider: ProviderFileType, models: Extract<ProviderFileType["groups"], { type: "apiget" }>, env: Record<string, string>) {
     const key = env[models.keyref] ?? process.env[models.keyref];
     if (!key) throw new Error(`missing env ${models.keyref}`);
-    if (!provider.api && !models.custom_model_fetch_url) throw new Error("missing api url");
+    if (!provider.api) throw new Error("missing api url");
 
-    const url = models.custom_model_fetch_url || `${(provider.api as string).replace(/\/+$/, "")}/models`;
-    const res = await fetch(url, {
+    const res = await fetch(`${provider.api.replace(/\/+$/, "")}/models`, {
         headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
     });
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
 
     const body: any = await res.json();
-    let value: unknown = body;
-    if (models.eval) {
-        value = new Function("r", `return (${models.eval})`)(body);
-    } else if (!Array.isArray(body)) {
-        value = body?.data ?? body?.models ?? [];
-    }
+    const matched = models.model_id_regex_match ? new RegExp(models.model_id_regex_match) : undefined;
+    const ids = uniqueSorted(toIds(body?.data ?? body?.models ?? body).filter(id => !matched || matched.test(id)));
 
-    return uniqueSorted(applyRegex(toIds(value), models.model_id_regex_match));
+    // match_modelsdev_modeldata 的第一个捕获组是 models.dev 的模型 key，其余情况直接用原 id 反查
+    const lookup = models.match_modelsdev_modeldata ? new RegExp(models.match_modelsdev_modeldata) : undefined;
+    const group: ModelsInGroup = {};
+    for (const id of ids) {
+        const found = lookup ? lookup.exec(id) : null;
+        group[id] = await findModeldata(found?.[1] ?? found?.[0] ?? id, provider.name);
+    }
+    return group;
 }
 
 async function resolveProvider(provider: ProviderFileType, env: Record<string, string>): Promise<FlcjsonType[number]> {
-    const models = provider.models;
-    let groups: ModelsGroup[];
+    let groups: ModelGroup[];
 
-    if (Array.isArray(models)) {
-        groups = models;
-    } else if (models.type === "modelsdev") {
-        groups = [{ ratelimits: models.ratelimits, ids: await fromModelsDev(provider, models), ellipsis: false }];
+    if (typeof provider.groups === "function") {
+        groups = await provider.groups({
+            get_key_from_env: name => env[name] ?? process.env[name] ?? "",
+            get_modelsdev_modeldata: (name, id) => findModeldata(id ?? "", name),
+            get_modelsdev_provider: async name => (await getModelsDev())[name] ?? findProvider(await getModelsDev(), name),
+        });
+    } else if ("type" in provider.groups) {
+        const models = provider.groups;
+        const modelsInGroup = models.type === "modelsdev"
+            ? await fromModelsDev(models)
+            : await fromApi(provider, models, env);
+        groups = [{ ratelimits: models.ratelimits, models: modelsInGroup }];
     } else {
-        groups = [{ ratelimits: models.ratelimits, ids: await fromApi(provider, models, env), ellipsis: false }];
+        // 手动管理：ModelGroup 直接透传，manual_quick_ref 用 models.dev 的模型 key 取数
+        groups = await Promise.all(provider.groups.map(async group => {
+            if (!("type" in group) || group.type !== "manual_quick_ref") return group;
+            const models: ModelsInGroup = {};
+            for (const [id, modelId] of Object.entries(group.models)) models[id] = modelId ? await findModeldata(modelId) : null;
+            const { type: _type, ...rest } = group;
+            return { ...rest, models } as ModelGroup;
+        }));
     }
 
     groups = groups
-        .map(group => ({ ...group, ids: uniqueSorted(group.ids) }))
-        .filter(group => group.ids.length > 0);
+        .map(group => ({ ...group, models: Object.fromEntries(Object.entries(group.models).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" }))) }))
+        .filter(group => Object.keys(group.models).length > 0);
     if (groups.length === 0) throw new Error("no models matched");
 
-    const { models: _models, ...base } = provider;
-    return { ...base, models: groups };
+    const { groups: _groups, ...base } = provider;
+    return { ...base, groups };
 }
 
 function readmeBlock(provider: FlcjsonType[number]) {
@@ -147,56 +241,110 @@ function readmeBlock(provider: FlcjsonType[number]) {
         `- **API:** ${api}`,
     ];
 
-    provider.models.forEach((group, index) => {
+    provider.groups.forEach((group, index) => {
         if (index > 0) lines.push("");
         lines.push(`- **Rate Limits:** ${limitsText(group.ratelimits, "en")}`);
         if (index === 0 && tip) lines.push(`- **Tip:** ${tip}`);
         lines.push("- **Models:**");
-        for (const id of group.ids) lines.push(`  - \`${id}\``);
+        for (const id of Object.keys(group.models)) lines.push(`  - \`${id}\``);
         if (group.ellipsis) lines.push("  - ...");
     });
 
     return lines.join("\n");
 }
 
-async function updateReadme(providers: FlcjsonType) {
+type ProviderKind = "manual" | "manual_quick_ref" | "modelsdev" | "api" | "ts";
+
+const KIND_TEXT: Record<ProviderKind, string> = {
+    manual: "手动管理 / manual",
+    manual_quick_ref: "手动引用 models.dev / manual ref",
+    modelsdev: "models.dev",
+    api: "API 请求 / api",
+    ts: "JS/TS 代码 / code",
+};
+
+function classify(file: string, provider: ProviderFileType): ProviderKind {
+    if (!file.endsWith(".json")) return "ts";
+    const groups = provider.groups;
+    if (Array.isArray(groups)) {
+        return groups.some(group => "type" in group && group.type === "manual_quick_ref") ? "manual_quick_ref" : "manual";
+    }
+    return groups.type === "modelsdev" ? "modelsdev" : "api";
+}
+
+function fileinfoBlock(entries: { file: string; kind: ProviderKind; label: string }[], envKeys: string[]) {
+    const rows = entries
+        .map(entry => `| \`providers/${entry.file}\` | ${KIND_TEXT[entry.kind]} | ${entry.label} |`)
+        .join("\n");
+    return [
+        "<!-- FILEINFO_START -->",
+        "",
+        "| 文件 / file | 方式 / method | 说明 / note |",
+        "| --- | --- | --- |",
+        rows,
+        "",
+        `**\`.env\` 键 / keys:** ${envKeys.map(key => `\`${key}\``).join(" / ")}`,
+        "",
+        "<!-- FILEINFO_END -->",
+    ].join("\n");
+}
+
+async function updateReadme(providers: FlcjsonType, entries: { file: string; kind: ProviderKind; label: string }[], envKeys: string[]) {
     const start = "<!-- AUTOGEN_START -->";
     const end = "<!-- AUTOGEN_END -->";
-    const current = await readFile(readmePath, "utf8");
+    let current = await readFile(readmePath, "utf8");
     if (!current.includes(start) || !current.includes(end)) {
         throw new Error("README.md is missing AUTOGEN markers");
     }
     const block = `${start}\n\n${providers.map(readmeBlock).join("\n\n")}\n\n${end}`;
-    const next = current.replace(/<!-- AUTOGEN_START -->[\s\S]*?<!-- AUTOGEN_END -->/, block);
-    if (next === current) return;
-    await writeFile(readmePath, next, "utf8");
+    current = current.replace(/<!-- AUTOGEN_START -->[\s\S]*?<!-- AUTOGEN_END -->/, block);
+
+    const fileinfo = fileinfoBlock(entries, envKeys);
+    current = current.includes("<!-- FILEINFO_START -->")
+        ? current.replace(/<!-- FILEINFO_START -->[\s\S]*?<!-- FILEINFO_END -->/, fileinfo)
+        : `${current.trimEnd()}\n\n${fileinfo}\n`;
+
+    if (current === await readFile(readmePath, "utf8")) return;
+    await writeFile(readmePath, current, "utf8");
 }
 
 async function main() {
     const env = await loadEnv();
-    const files = (await readdir(providersDir)).filter(file => file.endsWith(".json"));
+    const files = (await readdir(providersDir)).filter(file => file.endsWith(".json") || file.endsWith(".ts") || file.endsWith(".js"));
 
     const settled = await Promise.allSettled(files.map(async file => {
-        const provider = JSON.parse(await readFile(join(providersDir, file), "utf8")) as ProviderFileType;
-        if (provider.disabled) throw new Error("disabled");
-        return resolveProvider(provider, env);
+        const text = await readFile(join(providersDir, file), "utf8");
+        const loaded: any = file.endsWith(".json") ? JSON.parse(text) : await import(join(providersDir, file));
+        const provider = (loaded.default ?? loaded) as ProviderFileType;
+        const resolved = await resolveProvider(provider, env);
+        return { provider, resolved: resolved.disabled ? null : resolved };
     }));
 
     const providers: FlcjsonType = [];
+    const entries: { file: string; kind: ProviderKind; label: string }[] = [];
     settled.forEach((result, index) => {
         const file = files[index]!;
-        if (result.status === "fulfilled") {
-            providers.push(result.value);
-            console.log(`[ok] ${file}: ${result.value.models.reduce((sum, group) => sum + group.ids.length, 0)} models`);
-        } else {
+        if (result.status !== "fulfilled") {
             console.warn(`[skip] ${file}: ${result.reason instanceof Error ? result.reason.message : result.reason}`);
+            return;
         }
+        const { provider, resolved } = result.value;
+        const kind = classify(file, provider);
+        if (!resolved) {
+            entries.push({ file, kind, label: `${provider.name}（已停用 / disabled）` });
+            console.log(`[skip] ${file}: disabled`);
+            return;
+        }
+        providers.push(resolved);
+        entries.push({ file, kind, label: resolved.name });
+        console.log(`[ok] ${file}: ${resolved.groups.reduce((sum, group) => sum + Object.keys(group.models).length, 0)} models`);
     });
 
     if (providers.length === 0) throw new Error("no providers resolved; keeping existing flc.json and README.md");
     providers.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+    entries.sort((a, b) => a.file.localeCompare(b.file, "en", { numeric: true }));
     await writeFile(flcPath, `${JSON.stringify(providers, null, 2)}\n`, "utf8");
-    await updateReadme(providers);
+    await updateReadme(providers, entries, Object.keys(env).sort());
     console.log(`Wrote ${providers.length} providers to flc.json and README.md`);
 }
 

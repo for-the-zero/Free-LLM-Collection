@@ -2,10 +2,15 @@
   "name": "G4F",
   "website": "https://g4f.dev/",
   "api": "https://g4f.space/v1",
-  "models": [
+  "groups": [
     {
-      "ratelimits": { "unknown": true, "shared": true },
-      "ids": ["auto"],
+      "ratelimits": {
+        "unknown": true,
+        "shared": true
+      },
+      "models": {
+        "auto": null
+      },
       "ellipsis": true
     }
   ]

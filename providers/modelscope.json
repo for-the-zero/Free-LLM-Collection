@@ -3,9 +3,13 @@
   "disabled": true,
   "website": "https://modelscope.cn",
   "api": "https://api-inference.modelscope.cn/v1/",
-  "models": {
+  "groups": {
     "type": "apiget",
-    "ratelimits": { "rpd": 2000, "shared": true },
-    "keyref": "MODELSCOPE_KEY"
+    "ratelimits": {
+      "rpd": 2000,
+      "shared": true
+    },
+    "keyref": "MODELSCOPE_KEY",
+    "model_id_regex_match": "^(?!.*(embed|whisper|tts|audio|dall-e|image|rerank|moderation|transcri|speech))"
   }
 }

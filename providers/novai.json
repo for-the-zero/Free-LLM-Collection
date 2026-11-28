@@ -2,11 +2,15 @@
   "name": "NovAI",
   "website": "https://aiapi-pro.com",
   "api": "https://aiapi-pro.com/v1",
-  "models": [
+  "groups": [
     {
+      "type": "manual_quick_ref",
       "ratelimits": { "rpm": 5, "rpd": 10, "shared": false },
-      "ids": ["glm-4.7-flash", "glm-4.1v-thinking-flash", "glm-4.6v-flash"],
-      "ellipsis": false
+      "models": {
+        "glm-4.1v-thinking-flash": "",
+        "glm-4.6v-flash": "zhipuai/glm-4.6v-flash",
+        "glm-4.7-flash": "zhipuai/glm-4.7-flash"
+      }
     }
   ]
 }

@@ -2,10 +2,15 @@
   "name": "讯飞星火",
   "website": "https://console.xfyun.cn/",
   "api": "https://spark-api-open.xf-yun.com/v1",
-  "models": [
+  "groups": [
     {
-      "ratelimits": { "rps": 2, "shared": true },
-      "ids": ["lite"],
+      "ratelimits": {
+        "rps": 2,
+        "shared": true
+      },
+      "models": {
+        "lite": null
+      },
       "ellipsis": false
     }
   ]

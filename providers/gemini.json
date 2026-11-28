@@ -2,26 +2,38 @@
   "name": "Google Gemini",
   "website": "https://aistudio.google.com",
   "api": "https://generativelanguage.googleapis.com/v1beta/openai",
-  "models": [
+  "groups": [
     {
+      "type": "manual_quick_ref",
       "ratelimits": { "rpm": 5, "rpd": 20, "shared": false },
-      "ids": ["gemini-3-flash-preview"],
-      "ellipsis": false
+      "models": {
+        "gemini-3-flash-preview": "google/gemini-3-flash-preview"
+      }
     },
     {
+      "type": "manual_quick_ref",
       "ratelimits": { "rpm": 5, "rpd": 20, "shared": false },
-      "ids": ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.7-flash"],
-      "ellipsis": false
+      "models": {
+        "gemini-3.5-flash": "google/gemini-3.5-flash",
+        "gemini-3.6-flash": "google/gemini-3.6-flash",
+        "gemini-3.7-flash": "google/gemini-3.7-flash"
+      }
     },
     {
+      "type": "manual_quick_ref",
       "ratelimits": { "rpm": 15, "rpd": 500, "shared": false },
-      "ids": ["gemini-3.1-flash-lite-preview", "gemini-3.5-flash-lite"],
-      "ellipsis": false
+      "models": {
+        "gemini-3.1-flash-lite-preview": "google/gemini-3.1-flash-lite-preview",
+        "gemini-3.5-flash-lite": "google/gemini-3.5-flash-lite"
+      }
     },
     {
+      "type": "manual_quick_ref",
       "ratelimits": { "rpm": 15, "rpd": 1500, "shared": false },
-      "ids": ["gemma-4-26b-a4b-it", "gemma-4-31b-it"],
-      "ellipsis": false
+      "models": {
+        "gemma-4-26b-a4b-it": "google/gemma-4-26b-a4b-it",
+        "gemma-4-31b-it": "google/gemma-4-31b-it"
+      }
     }
   ]
 }

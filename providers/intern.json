@@ -4,10 +4,15 @@
   "api": "https://chat.intern-ai.org.cn/api/v1",
   "ex_tip_zh": "密钥有效期 6 个月",
   "ex_tip_en": "The key is valid for 6 months",
-  "models": [
+  "groups": [
     {
-      "ratelimits": { "unknown": true, "shared": true },
-      "ids": ["intern-latest"],
+      "ratelimits": {
+        "unknown": true,
+        "shared": true
+      },
+      "models": {
+        "intern-latest": null
+      },
       "ellipsis": false
     }
   ]

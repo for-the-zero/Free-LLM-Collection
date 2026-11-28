@@ -4,9 +4,14 @@
   "api": "https://ai.bbs.lc/v1",
   "ex_tip_zh": "Key选择「免费」分组",
   "ex_tip_en": "Create key in the \"免费\" group",
-  "models": {
+  "groups": {
     "type": "apiget",
-    "ratelimits": { "ex_limits_zh": "来自上游服务的限制", "ex_limits_en": "Limits From Upstream Service", "shared": true },
-    "keyref": "AIBBS_KEY"
+    "ratelimits": {
+      "ex_limits_zh": "来自上游服务的限制",
+      "ex_limits_en": "Limits From Upstream Service",
+      "shared": true
+    },
+    "keyref": "AIBBS_KEY",
+    "model_id_regex_match": "^(?!.*(embed|whisper|tts|audio|dall-e|image|rerank|moderation|transcri|speech))"
   }
 }

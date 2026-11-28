@@ -2,10 +2,14 @@
   "name": "NVIDIA NIM",
   "website": "https://build.nvidia.com/",
   "api": "https://integrate.api.nvidia.com/v1",
-  "models": {
+  "groups": {
     "type": "modelsdev",
-    "ratelimits": { "unknown": true, "shared": true },
+    "ratelimits": {
+      "unknown": true,
+      "shared": true
+    },
     "provider_name_regex_match": "^nvidia$",
-    "prize_io_0": true
+    "model_id_regex_exclude": "guard|safety|voicechat|diffusion|paligemma|cosmos|rerank|embed",
+    "price_io_0": true
   }
 }

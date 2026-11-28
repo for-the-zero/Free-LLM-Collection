@@ -2,10 +2,13 @@
   "name": "Kilo Gateway",
   "website": "https://kilo.ai/landing/free-models",
   "api": "https://api.kilo.ai/api/gateway",
-  "models": {
+  "groups": {
     "type": "apiget",
-    "ratelimits": { "rph": 200, "shared": true },
+    "ratelimits": {
+      "rph": 200,
+      "shared": true
+    },
     "keyref": "KILO_KEY",
-    "eval": "r.data.filter(m => m.isFree).map(m => m.id)"
+    "model_id_regex_match": ":free$|-free$|/free$"
   }
 }

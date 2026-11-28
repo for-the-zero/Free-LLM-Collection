@@ -24,7 +24,8 @@
     "noImplicitOverride": true,
 
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@root/*": ["../*"]
     },
 
     // Some stricter flags (disabled by default)
@@ -32,6 +33,8 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
   },
+
+  "include": ["src", "bun-env.d.ts", "../types.d.ts", "../providers/**/*.ts"],
 
   "exclude": ["dist", "node_modules"]
 }
