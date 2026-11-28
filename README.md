@@ -324,7 +324,7 @@
   - `glm-5.3`
   - `gpt-6-luna`
   - `llama-4-scout`
-  - `qwen3.8-27b`
+  - `mistral-small-3.1`
 
 ### [OpenCode Console](https://opencode.ai/v2/docs/console/models/#free-models)
 
