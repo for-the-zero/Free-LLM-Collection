@@ -20,12 +20,20 @@ const providers = flcJson as unknown as FlcjsonType;
 
 const KEYS_STORAGE = "flcweb_keys";
 
-function loadKeys(): string[] {
+// provider name -> 该 provider 的密钥列表
+type KeysMap = Record<string, string[]>;
+
+function loadKeys(): KeysMap {
     try {
-        const raw = JSON.parse(localStorage.getItem(KEYS_STORAGE) ?? "[]");
-        return Array.isArray(raw) ? raw.filter((key): key is string => typeof key === "string") : [];
+        const raw = JSON.parse(localStorage.getItem(KEYS_STORAGE) ?? "{}");
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+        const result: KeysMap = {};
+        for (const [name, list] of Object.entries(raw)) {
+            if (Array.isArray(list)) result[name] = list.filter((key): key is string => typeof key === "string");
+        }
+        return result;
     } catch {
-        return [];
+        return {};
     }
 }
 
@@ -235,11 +243,14 @@ export function App() {
     const [query, setQuery] = useState("");
     const [filters, setFilters] = useState(defaultFilters);
     const [drawerMode, setDrawerMode] = useState<"filter" | "keys" | null>(null);
-    const [keys, setKeys] = useState<string[]>(loadKeys);
-    const changeKeys = (next: string[]) => {
-        setKeys(next);
-        localStorage.setItem(KEYS_STORAGE, JSON.stringify(next));
+    const [keys, setKeys] = useState<KeysMap>(loadKeys);
+    const [keyTarget, setKeyTarget] = useState<string | null>(null);
+    const changeKeys = (name: string, next: string[]) => {
+        const updated = { ...keys, [name]: next };
+        setKeys(updated);
+        localStorage.setItem(KEYS_STORAGE, JSON.stringify(updated));
     };
+    const currentKeys = (keyTarget && keys[keyTarget]) || [];
     const [active, setActive] = useState(0);
     const appBarRef = useRef<any>(null);
     const drawerRef = useRef<any>(null);
@@ -329,22 +340,22 @@ export function App() {
         <div slot="end" id="filter-drawer" className="max-w-[85vw] p-4 flex flex-col gap-3">
             {drawerMode === "keys" ? <>
                 <div className="flex flex-row items-center justify-between gap-2">
-                    <M3eHeading variant="headline" size="small">{isZh ? '密钥' : 'Keys'}</M3eHeading>
-                    <M3eIconButton id="key-add" onClick={() => changeKeys([...keys, ""])}>
+                    <M3eHeading variant="headline" size="small" className="truncate">{keyTarget ? `${isZh ? '密钥' : 'Keys'} · ${keyTarget}` : isZh ? '密钥' : 'Keys'}</M3eHeading>
+                    <M3eIconButton id="key-add" onClick={() => keyTarget && changeKeys(keyTarget, [...currentKeys, ""])}>
                         <M3eIcon name="add" />
                     </M3eIconButton>
                     <M3eTooltip htmlFor="key-add">{isZh ? '添加' : 'Add'}</M3eTooltip>
                 </div>
                 <M3eDivider />
-                {keys.length === 0 && <M3eHeading variant="label" size="large" className="text-(--md-sys-color-on-surface-variant)">{isZh ? '暂无密钥' : 'No keys yet'}</M3eHeading>}
-                {keys.map((key, i) => <div key={i} className="flex flex-row items-center gap-2">
+                {currentKeys.length === 0 && <M3eHeading variant="label" size="large" className="text-(--md-sys-color-on-surface-variant)">{isZh ? '暂无密钥' : 'No keys yet'}</M3eHeading>}
+                {currentKeys.map((key, i) => <div key={i} className="flex flex-row items-center gap-2">
                     <M3eFormField className="flex-1 min-w-0" hideSubscript="always">
                         <label slot="label" htmlFor={`key-input-${i}`}>{`${isZh ? '密钥' : 'Key'} ${i + 1}`}</label>
-                        <input id={`key-input-${i}`} value={key} placeholder="sk-..." onChange={event => changeKeys(keys.map((item, j) => (j === i ? event.target.value : item)))} />
+                        <input id={`key-input-${i}`} value={key} placeholder="sk-..." onChange={event => keyTarget && changeKeys(keyTarget, currentKeys.map((item, j) => (j === i ? event.target.value : item)))} />
                     </M3eFormField>
                     <M3eButtonGroup>
                         <M3eIconButton disabled={!key} onClick={() => copyText(key, isZh)}><M3eIcon name="content_copy" /></M3eIconButton>
-                        <M3eIconButton onClick={() => changeKeys(keys.filter((_, j) => j !== i))}><M3eIcon name="delete" /></M3eIconButton>
+                        <M3eIconButton onClick={() => keyTarget && changeKeys(keyTarget, currentKeys.filter((_, j) => j !== i))}><M3eIcon name="delete" /></M3eIconButton>
                     </M3eButtonGroup>
                 </div>)}
             </> : <>
@@ -418,7 +429,7 @@ export function App() {
 
             <div className="masonry">
                 {visible.map(({ provider, index }) => (
-                    <ProviderCard key={`${provider.name}-${index}`} provider={provider} index={index} isZh={isZh} needles={needles} firstKey={keys[0]} onOpenKeys={() => setDrawerMode("keys")} />
+                    <ProviderCard key={`${provider.name}-${index}`} provider={provider} index={index} isZh={isZh} needles={needles} firstKey={keys[provider.name]?.[0]} onOpenKeys={() => { setKeyTarget(provider.name); setDrawerMode("keys"); }} />
                 ))}
             </div>
         </div>
