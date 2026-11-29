@@ -307,37 +307,58 @@ async function updateReadme(providers: FlcjsonType, entries: { file: string; kin
     await writeFile(readmePath, current, "utf8");
 }
 
+async function loadProvider(file: string): Promise<ProviderFileType> {
+    const text = await readFile(join(providersDir, file), "utf8");
+    const loaded: any = file.endsWith(".json") ? JSON.parse(text) : await import(join(providersDir, file));
+    return (loaded.default ?? loaded) as ProviderFileType;
+}
+
 async function main() {
     const env = await loadEnv();
     const files = (await readdir(providersDir)).filter(file => file.endsWith(".json") || file.endsWith(".ts") || file.endsWith(".js"));
 
     const settled = await Promise.allSettled(files.map(async file => {
-        const text = await readFile(join(providersDir, file), "utf8");
-        const loaded: any = file.endsWith(".json") ? JSON.parse(text) : await import(join(providersDir, file));
-        const provider = (loaded.default ?? loaded) as ProviderFileType;
+        const provider = await loadProvider(file);
         const resolved = await resolveProvider(provider, env);
         return { provider, resolved: resolved.disabled ? null : resolved };
     }));
 
+    // 刷新失败（如缺少 key）时沿用旧 flc.json 中的条目，避免 provider 从目录中消失
+    // When a provider fails to refresh (e.g. missing key), keep its previous flc.json entry instead of dropping it
+    let previous: FlcjsonType = [];
+    try {
+        previous = JSON.parse(await readFile(flcPath, "utf8")) as FlcjsonType;
+    } catch {}
+    const previousByName = new Map(previous.map(provider => [provider.name, provider]));
+
     const providers: FlcjsonType = [];
     const entries: { file: string; kind: ProviderKind; label: string }[] = [];
-    settled.forEach((result, index) => {
+    for (const [index, result] of settled.entries()) {
         const file = files[index]!;
         if (result.status !== "fulfilled") {
-            console.warn(`[skip] ${file}: ${result.reason instanceof Error ? result.reason.message : result.reason}`);
-            return;
+            const reason = result.reason instanceof Error ? result.reason.message : result.reason;
+            const provider = await loadProvider(file).catch(() => undefined);
+            const old = provider && !provider.disabled ? previousByName.get(provider.name) : undefined;
+            if (provider && old) {
+                providers.push(old);
+                entries.push({ file, kind: classify(file, provider), label: old.name });
+                console.warn(`[keep] ${file}: ${reason}; kept previous entry`);
+            } else {
+                console.warn(`[skip] ${file}: ${reason}`);
+            }
+            continue;
         }
         const { provider, resolved } = result.value;
         const kind = classify(file, provider);
         if (!resolved) {
             entries.push({ file, kind, label: `${provider.name}（已停用 / disabled）` });
             console.log(`[skip] ${file}: disabled`);
-            return;
+            continue;
         }
         providers.push(resolved);
         entries.push({ file, kind, label: resolved.name });
         console.log(`[ok] ${file}: ${resolved.groups.reduce((sum, group) => sum + Object.keys(group.models).length, 0)} models`);
-    });
+    }
 
     if (providers.length === 0) throw new Error("no providers resolved; keeping existing flc.json and README.md");
     providers.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
