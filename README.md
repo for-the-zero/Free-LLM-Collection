@@ -220,6 +220,18 @@
   - `zai-org/GLM-5.3`
   - `zai-org/GLM-5.3-Flash`
 
+### [Inpherio](https://inpherio.co.uk/free-models)
+
+- **API:** [https://inpherio.co.uk/v1](https://inpherio.co.uk/v1)
+- **Rate Limits:** Per model hourly limit shown on the page (15-30 req/hour for these), 100 req/day shared across free models, one request at a time; verified email, no card
+- **Tip:** 只需验证邮箱，无需信用卡；模型由独立主机提供 / Verified email only, no card; models are served by independent hosts
+- **Models:**
+  - `granite3.3:2b`
+  - `qwen3.5:0.8b`
+  - `qwen3.5:2b`
+  - `qwen3-embedding:0.6b`
+  - `embeddinggemma-2:270m`
+
 ### [Intern AI](https://chat.intern-ai.org.cn)
 
 - **API:** [https://chat.intern-ai.org.cn/api/v1](https://chat.intern-ai.org.cn/api/v1)
