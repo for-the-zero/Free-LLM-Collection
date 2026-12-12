@@ -1,15 +1,16 @@
 {
   "name": "ModelScope",
-  "disabled": true,
   "website": "https://modelscope.cn",
   "api": "https://api-inference.modelscope.cn/v1/",
+  "ex_tip_zh": "需要身份认证",
+  "ex_tip_en": "Identity verification required",
   "groups": {
-    "type": "apiget",
+    "type": "modelsdev",
     "ratelimits": {
       "rpd": 2000,
       "shared": true
     },
-    "keyref": "MODELSCOPE_KEY",
-    "model_id_regex_match": "^(?!.*(embed|whisper|tts|audio|dall-e|image|rerank|moderation|transcri|speech))"
+    "provider_name_regex_match": "^modelscope$",
+    "price_io_0": true
   }
 }

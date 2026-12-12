@@ -254,13 +254,12 @@ function readmeBlock(provider: FlcjsonType[number]) {
 
 type ProviderKind = "manual" | "manual_quick_ref" | "modelsdev" | "api" | "ts";
 
-const KIND_TEXT: Record<ProviderKind, string> = {
-    manual: "手动管理 / manual",
-    manual_quick_ref: "手动引用 models.dev / manual ref",
-    modelsdev: "models.dev",
-    api: "API 请求 / api",
-    ts: "JS/TS 代码 / code",
-};
+const FILEINFO_GROUPS: [string, ProviderKind[]][] = [
+    ["By JS/TS", ["ts"]],
+    ["By API", ["api"]],
+    ["By Models.Dev", ["modelsdev"]],
+    ["Manually", ["manual_quick_ref", "manual"]],
+];
 
 function classify(file: string, provider: ProviderFileType): ProviderKind {
     if (!file.endsWith(".json")) return "ts";
@@ -271,24 +270,27 @@ function classify(file: string, provider: ProviderFileType): ProviderKind {
     return groups.type === "modelsdev" ? "modelsdev" : "api";
 }
 
-function fileinfoBlock(entries: { file: string; kind: ProviderKind; label: string }[], envKeys: string[]) {
-    const rows = entries
-        .map(entry => `| \`providers/${entry.file}\` | ${KIND_TEXT[entry.kind]} | ${entry.label} |`)
-        .join("\n");
-    return [
-        "<!-- FILEINFO_START -->",
-        "",
-        "| 文件 / file | 方式 / method | 说明 / note |",
-        "| --- | --- | --- |",
-        rows,
-        "",
-        `**\`.env\` 键 / keys:** ${envKeys.map(key => `\`${key}\``).join(" / ")}`,
-        "",
-        "<!-- FILEINFO_END -->",
-    ].join("\n");
+type FileinfoEntry = { file: string; kind: ProviderKind; disabled?: boolean };
+
+function fileinfoBlock(entries: FileinfoEntry[], envKeys: string[]) {
+    const lines = ["<!-- FILEINFO_START -->", "", "Models Updated:"];
+    for (const [title, kinds] of FILEINFO_GROUPS) {
+        const files = entries.filter(entry => !entry.disabled && kinds.includes(entry.kind));
+        if (files.length === 0) continue;
+        lines.push("", `**${title}**`, "", files.map(entry => `[\`${entry.file}\`](./providers/${entry.file})`).join(" · "));
+        if (title === "By API" && envKeys.length > 0) {
+            lines.push("", `> **\`.env\` keys**: ${envKeys.map(key => `\`${key}\``).join(" · ")}`);
+        }
+    }
+    const disabled = entries.filter(entry => entry.disabled);
+    if (disabled.length > 0) {
+        lines.push("", "**Disabled**", "", disabled.map(entry => `[\`${entry.file}\`](./providers/${entry.file})`).join(" · "));
+    }
+    lines.push("", "<!-- FILEINFO_END -->");
+    return lines.join("\n");
 }
 
-async function updateReadme(providers: FlcjsonType, entries: { file: string; kind: ProviderKind; label: string }[], envKeys: string[]) {
+async function updateReadme(providers: FlcjsonType, entries: FileinfoEntry[], envKeys: string[]) {
     const start = "<!-- AUTOGEN_START -->";
     const end = "<!-- AUTOGEN_END -->";
     let current = await readFile(readmePath, "utf8");
@@ -316,12 +318,8 @@ async function loadProvider(file: string): Promise<ProviderFileType> {
 async function main() {
     const env = await loadEnv();
     const files = (await readdir(providersDir)).filter(file => file.endsWith(".json") || file.endsWith(".ts") || file.endsWith(".js"));
-
-    const settled = await Promise.allSettled(files.map(async file => {
-        const provider = await loadProvider(file);
-        const resolved = await resolveProvider(provider, env);
-        return { provider, resolved: resolved.disabled ? null : resolved };
-    }));
+    // 预拉 models.dev（只发一次的共享 promise），与下面各 provider 的请求并行；失败由用到它的任务自行报 skip/keep
+    void getModelsDev().catch(() => {});
 
     // 刷新失败（如缺少 key）时沿用旧 flc.json 中的条目，避免 provider 从目录中消失
     // When a provider fails to refresh (e.g. missing key), keep its previous flc.json entry instead of dropping it
@@ -331,33 +329,48 @@ async function main() {
     } catch {}
     const previousByName = new Map(previous.map(provider => [provider.name, provider]));
 
-    const providers: FlcjsonType = [];
-    const entries: { file: string; kind: ProviderKind; label: string }[] = [];
-    for (const [index, result] of settled.entries()) {
-        const file = files[index]!;
-        if (result.status !== "fulfilled") {
-            const reason = result.reason instanceof Error ? result.reason.message : result.reason;
-            const provider = await loadProvider(file).catch(() => undefined);
-            const old = provider && !provider.disabled ? previousByName.get(provider.name) : undefined;
-            if (provider && old) {
-                providers.push(old);
-                entries.push({ file, kind: classify(file, provider), label: old.name });
-                console.warn(`[keep] ${file}: ${reason}; kept previous entry`);
-            } else {
-                console.warn(`[skip] ${file}: ${reason}`);
+    // 每个 provider 在各自的异步任务完成时立即输出一行日志，不等全部结束后再汇总
+    const settled = await Promise.allSettled(files.map(async file => {
+        let provider: ProviderFileType | undefined;
+        try {
+            provider = await loadProvider(file);
+            const resolved = await resolveProvider(provider, env);
+            const kind = classify(file, provider);
+            if (resolved.disabled) {
+                console.log(`[skip] ${file}: disabled`);
+                return { resolved: undefined, entry: { file, kind, disabled: true } };
             }
+            console.log(`[ok] ${file}: ${resolved.groups.reduce((sum, group) => sum + Object.keys(group.models).length, 0)} models`);
+            return { resolved, entry: { file, kind } };
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : error;
+            let kind: ProviderKind = "manual";
+            if (provider) {
+                try { kind = classify(file, provider); } catch {}
+            }
+            if (provider?.disabled) {
+                console.log(`[skip] ${file}: disabled`);
+                return { resolved: undefined, entry: { file, kind, disabled: true } };
+            }
+            const old = provider ? previousByName.get(provider.name) : undefined;
+            if (provider && old) {
+                console.warn(`[keep] ${file}: ${reason}; kept previous entry`);
+                return { resolved: old, entry: { file, kind } };
+            }
+            console.warn(`[skip] ${file}: ${reason}`);
+            return { resolved: undefined, entry: undefined };
+        }
+    }));
+
+    const providers: FlcjsonType = [];
+    const entries: FileinfoEntry[] = [];
+    for (const [index, result] of settled.entries()) {
+        if (result.status !== "fulfilled") {
+            console.warn(`[skip] ${files[index]}: ${result.reason instanceof Error ? result.reason.message : result.reason}`);
             continue;
         }
-        const { provider, resolved } = result.value;
-        const kind = classify(file, provider);
-        if (!resolved) {
-            entries.push({ file, kind, label: `${provider.name}（已停用 / disabled）` });
-            console.log(`[skip] ${file}: disabled`);
-            continue;
-        }
-        providers.push(resolved);
-        entries.push({ file, kind, label: resolved.name });
-        console.log(`[ok] ${file}: ${resolved.groups.reduce((sum, group) => sum + Object.keys(group.models).length, 0)} models`);
+        if (result.value.resolved) providers.push(result.value.resolved);
+        if (result.value.entry) entries.push(result.value.entry);
     }
 
     if (providers.length === 0) throw new Error("no providers resolved; keeping existing flc.json and README.md");

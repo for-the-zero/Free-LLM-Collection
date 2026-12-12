@@ -1,51 +1,39 @@
-// 有 GEMINI_KEY 时从 api 获取模型列表（只保留免费层的 Flash / Flash-Lite / Gemma），否则回退到手动列表
-// With GEMINI_KEY the model list comes from the API (free-tier Flash / Flash-Lite / Gemma only); otherwise a manual list is used
+// 从 models.dev 的 google provider 按命名族分组：Flash 系列在 models.dev 为付费标价，只能靠命名限定免费层模型
 const API = "https://generativelanguage.googleapis.com/v1beta/openai";
 
-const FAMILIES: { match: RegExp; ratelimits: RateLimits; fallback: string[] }[] = [
+const FAMILIES: { match: RegExp; ratelimits: RateLimits }[] = [
+    {
+        // Gemini 4 Hydrogen：独立命名，不属于 Flash 命名体系
+        match: /^gemini-4-hydrogen$/,
+        ratelimits: { rpm: 5, tpm: 250000, rpd: 20, shared: false },
+    },
     {
         match: /^gemini-[\d.]+-flash-lite(-preview)?$/,
-        ratelimits: { rpm: 15, rpd: 500, shared: false },
-        fallback: ["gemini-3.1-flash-lite-preview", "gemini-3.5-flash-lite"],
+        ratelimits: { rpm: 15, tpm: 250000, rpd: 500, shared: false },
     },
     {
         match: /^gemini-[\d.]+-flash(-preview)?$/,
-        ratelimits: { rpm: 5, rpd: 20, shared: false },
-        fallback: ["gemini-3-flash-preview", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.7-flash"],
+        ratelimits: { rpm: 5, tpm: 250000, rpd: 20, shared: false },
     },
     {
-        match: /^gemma-\d+-[\w-]+-it$/,
-        ratelimits: { rpm: 15, rpd: 1500, shared: false },
-        fallback: ["gemma-4-26b-a4b-it", "gemma-4-31b-it"],
+        match: /^gemma-4-(?:26b-a4b|31b)-it$/,
+        ratelimits: { rpm: 30, tpm: 16000, rpd: 14400, shared: false },
     },
 ];
-
-async function listIds(key: string): Promise<string[] | null> {
-    if (!key) return null;
-    const res = await fetch(`${API}/models`, {
-        headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
-    });
-    if (!res.ok) throw new Error(`gemini returned ${res.status}`);
-    const body: any = await res.json();
-    return (body?.data ?? [])
-        .map((model: any) => String(model?.id ?? "").replace(/^models\//, ""))
-        .filter((id: string) => id.length > 0);
-}
 
 export default {
     name: "Google Gemini",
     website: "https://aistudio.google.com",
     api: API,
     groups: async (utils: FlcUtils): Promise<ModelGroup[]> => {
-        const ids = await listIds(utils.get_key_from_env("GEMINI_KEY"));
+        const dev = await utils.get_modelsdev_provider("google");
+        const ids = Object.keys(dev?.models ?? {});
 
         const groups: ModelGroup[] = [];
         for (const family of FAMILIES) {
             const models: ModelsInGroup = {};
-            const familyIds = ids ? ids.filter(id => family.match.test(id)) : family.fallback;
-            for (const id of familyIds) {
-                const dev = await utils.get_modelsdev_modeldata("google", id);
-                models[id] = dev ?? { thinking: [], ctx_length: 0, max_tokens: 0, vision: false, video: false, audio: false };
+            for (const id of ids.filter(id => family.match.test(id))) {
+                models[id] = await utils.get_modelsdev_modeldata("google", id) ?? null;
             }
             groups.push({ ratelimits: family.ratelimits, models });
         }
