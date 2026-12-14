@@ -1,0 +1,22 @@
+{
+  "name": "OriginCoder",
+  "website": "https://origincoder.com",
+  "api": "https://origincoder.com/v1",
+  "ex_tip_zh": "国内入口 https://cn.origincoder.com（API: https://cn.origincoder.com/v1）；仅 deepseek-v4.1-flash 长期免费（$0/$0，免绑卡免预充，非全站免费），注册后创建免费分组 Key 即可使用",
+  "ex_tip_en": "China mirror: https://cn.origincoder.com (API: https://cn.origincoder.com/v1); permanent $0/$0 free channel for deepseek-v4.1-flash only (no card or prepayment, not site-wide free)",
+  "groups": [
+    {
+      "type": "manual_quick_ref",
+      "ratelimits": {
+        "unknown": true,
+        "ex_limits_zh": "共享容量，无固定公开限额；面向在校学生、过渡期开发者、独立开发者及初创团队，请合理使用（禁止脚本刷量）",
+        "ex_limits_en": "Shared capacity (no fixed published limit); for students, indie developers, and startups; fair use only (no scripted abuse)",
+        "shared": true
+      },
+      "models": {
+        "deepseek-v4.1-flash": "deepseek-v4.1-flash"
+      },
+      "ellipsis": false
+    }
+  ]
+}
