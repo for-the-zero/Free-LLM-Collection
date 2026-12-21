@@ -66,6 +66,7 @@
 - **API:** [https://api.chatanywhere.tech](https://api.chatanywhere.tech)
 - **Rate Limits:** 100 Points Per Day + 50000 Points Per Week + ...
 - **Models:**
+- **[ReMynd](https://remyndai.com)** - macOS 桌面应用，为你和你的 AI Agent 提供本地照相记忆。捕获当前窗口并在 Mac 本地进行语音转录，默认保存在你的电脑上。
   - `deepseek-chat`
   - `deepseek-v3.2`
   - `deepseek-v4-pro`
