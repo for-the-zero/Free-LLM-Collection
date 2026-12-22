@@ -11,6 +11,8 @@ const result = await Bun.build({
   entrypoints,
   outdir,
   plugins: [tailwind],
+  // 文件名不带 hash，避免每次构建都产生新 chunk 文件
+  naming: { chunk: "[name].[ext]" },
   minify: true,
   target: "browser",
   sourcemap: "linked",

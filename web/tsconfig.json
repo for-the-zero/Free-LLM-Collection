@@ -6,8 +6,9 @@
     "module": "Preserve",
     "moduleDetection": "force",
     "jsx": "react-jsx",
+    "jsxImportSource": "preact",
     "allowJs": true,
-    "types": ["bun", "react"],
+    "types": ["bun"],
 
     // Bundler mode
     "moduleResolution": "bundler",
@@ -25,7 +26,11 @@
 
     "paths": {
       "@/*": ["./src/*"],
-      "@root/*": ["../*"]
+      "@root/*": ["../*"],
+      // @m3e/react 是 React 绑定，用 preact/compat 顶替
+      "react": ["./node_modules/preact/compat/"],
+      "react-dom": ["./node_modules/preact/compat/"],
+      "react/jsx-runtime": ["./node_modules/preact/jsx-runtime"]
     },
 
     // Some stricter flags (disabled by default)

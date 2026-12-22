@@ -49,8 +49,8 @@
 - **Rate Limits:** Limits From Upstream Service
 - **Tip:** Key选择「免费」分组 / Create key in the "免费" group
 - **Models:**
-  - `deepseek-flash`
-  - `deepseek-v4-pro`
+  - `deepseek/deepseek-v4.1-flash-1017-free`
+  - `deepseek/deepseek-v4.1-flash-1214-free`
 
 ### [Bigmodel](https://bigmodel.cn)
 
@@ -71,14 +71,12 @@
   - `deepseek-v4-pro`
   - `deepseek-v4.1-flash`
   - `deepseek-v4.1-flash-1017`
+  - `deepseek-v4.1-flash-1214`
   - `gpt-3.5-turbo`
   - `gpt-4.1`
   - `gpt-4.1-mini`
   - `gpt-4o`
   - `gpt-4o-mini`
-  - `gpt-5`
-  - `gpt-5-mini`
-  - `gpt-5-nano`
   - `gpt-5.1`
   - `gpt-5.2`
   - `gpt-5.4`
@@ -122,6 +120,18 @@
   - `tiny-aya-fire`
   - `tiny-aya-global`
   - `tiny-aya-water`
+
+### [地心网络 / DXNT](https://www.dxnt.com/free)
+
+- **API:** [https://www.dxnt.com/v1](https://www.dxnt.com/v1)
+- **Rate Limits:** RPD 100
+- **Models:**
+  - `gemma4-26b-a4b`
+  - `glm-4.7-flash`
+  - `nemotron-3-nano-omni`
+  - `Qwen3.8-27B`
+  - `Qwen3.8-Flash-Next`
+  - `qwen4-35b-a3b`
 
 ### [FreeAIapikey](https://freeaiapikey.com)
 
@@ -184,8 +194,6 @@
 - **Rate Limits:** RPM 30 | RPD 1000
 - **Models:**
   - `allam-2-7b`
-  - `llama-3.1-8b-instant`
-  - `llama-3.3-70b-versatile`
   - `openai/gpt-oss-20b`
   - `openai/gpt-oss-120b`
   - `qwen/qwen3.8-27b`
@@ -197,10 +205,8 @@
 - **Models:**
   - `bolt`
   - `hanzo/zen`
-  - `kimi-k3.1-pro`
   - `minimaxai/minimax-m3.1-flash`
   - `mistralai/mistral-large-4-1t-a52b`
-  - `moonshotai/kimi-k3.1-pro`
   - `nvidia/nemotron-3-ultra-550b-a55b`
   - `nvidia/nemotron-3.5-bolt-e4b`
   - `nvidia/nemotron-3.5-lightning-30b-a3b`
@@ -208,10 +214,6 @@
   - `zen-bolt`
   - `zen-coder`
   - `zen-vl`
-  - `zen7`
-  - `zen7-coder`
-  - `zen7-cyber`
-  - `zen7+kai2`
 
 ### [HuggingFace](https://huggingface.co/models?inference_provider=all&sort=trending)
 
@@ -220,6 +222,10 @@
 - **Models:**
   - `Amazon-FMR/Ergo`
   - `ByteDance-Seed/UI-TARS-1.5-7B`
+  - `CohereLabs/c4ai-command-a-03-2025`
+  - `CohereLabs/c4ai-command-r-08-2024`
+  - `CohereLabs/c4ai-command-r-plus-08-2024`
+  - `CohereLabs/c4ai-command-r7b-12-2024`
   - `CohereLabs/command-a-plus-05-2026-bf16`
   - `deepseek-ai/DeepSeek-R1-0528`
   - `deepseek-ai/DeepSeek-V3`
@@ -233,6 +239,7 @@
   - `deepseek-ai/DeepSeek-V4-Pro-0813`
   - `deepseek-ai/DeepSeek-V4.1-Flash`
   - `deepseek-ai/DeepSeek-V4.1-Flash-1017`
+  - `deepseek-ai/DeepSeek-V4.1-Flash-1214`
   - `dphn/Dolphin-Mistral-24B-Venice-Edition`
   - `google/gemma-2-27b-it`
   - `google/gemma-3-4b-it`
@@ -242,8 +249,6 @@
   - `google/gemma-4-31B-it`
   - `Gryphe/MythoMax-L2-13b`
   - `ibm-granite/granite-4.2-8b`
-  - `inclusionAI/Ling-3.0-flash`
-  - `inclusionAI/Ling-3.0-flash-VL`
   - `inclusionAI/LingSante-3.1-air-VL`
   - `LiquidAI/LFM2.5-24B-A2B`
   - `LiquidAI/LFM3-1.7B`
@@ -254,6 +259,7 @@
   - `meta-llama/Llama-4-Maverick-17B-128E-Instruct`
   - `meta-llama/Llama-4-Scout-17B-16E-Instruct`
   - `meta-llama/Llama-Guard-4-12B`
+  - `meta-models/Muse-Glimmer-1.5-30B`
   - `meta-models/Muse-Glimmer-30B`
   - `meta-models/Muse-Spark-Open-816B-A42B`
   - `microsoft/phi-4`
@@ -262,6 +268,8 @@
   - `MiniMaxAI/MiniMax-M3`
   - `MiniMaxAI/MiniMax-M3.1-Flash`
   - `mistralai/Mistral-Large-4-1T-A52B`
+  - `mistralai/NemoChonk-Flash-422B-A24B-Preview`
+  - `mistralai/NemoChonk-Nano-95B-A7B-Preview`
   - `moonshotai/Kimi-K2.5`
   - `moonshotai/Kimi-K2.6`
   - `moonshotai/Kimi-K2.7-Code`
@@ -276,6 +284,7 @@
   - `openai/gpt-oss-20b`
   - `openai/gpt-oss-120b`
   - `openai/gpt-oss-safeguard-20b`
+  - `PrimeIntellect/INTELLECT-4`
   - `Qwen/Qwen2.5-72B-Instruct`
   - `Qwen/Qwen2.5-Coder-32B-Instruct`
   - `Qwen/Qwen2.5-VL-72B-Instruct`
@@ -299,7 +308,6 @@
   - `Qwen/Qwen3.6-35B-A3B`
   - `Qwen/Qwen3.8-2.4T-A95B`
   - `Qwen/Qwen3.8-27B`
-  - `Qwen/Qwen3.8-Flash-Next`
   - `Qwen/Qwen4-35B-A3B`
   - `RadixArk/DaisyRose-27B`
   - `reflection/Beam-1.0-501B-A23B`
@@ -343,15 +351,19 @@
 - **API:** [https://api.kilo.ai/api/gateway](https://api.kilo.ai/api/gateway)
 - **Rate Limits:** RPH 200
 - **Models:**
+  - `~recursive/flint-latest:free`
   - `kilo-auto/free`
-  - `meta/muse-ember-1.1:free`
+  - `liquid/lfm-3-1.7b:free`
   - `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`
   - `nvidia/nemotron-3-ultra-550b-a55b:free`
   - `nvidia/nemotron-3.5-lightning:free`
   - `nvidia/nemotron-3.5-super-vl:free`
   - `openrouter/free`
+  - `prime-intellect/intellect-4:free`
   - `recursive/flint-v1.1:free`
+  - `scaledown/toolcall-fast:free`
   - `scaledown/toolcall:free`
+  - `upstage/solar-mini-4-5-free`
 
 ### [Mistral](https://mistral.ai)
 
@@ -368,6 +380,8 @@
   - `ministral-8b-latest`
   - `ministral-14b-2512`
   - `ministral-14b-latest`
+  - `mistral-5-flash`
+  - `mistral-5-nano`
   - `mistral-large-4`
   - `mistral-large-2512`
   - `mistral-large-latest`
@@ -385,13 +399,17 @@
 - **Rate Limits:** RPD 2000
 - **Tip:** 需要身份认证 / Identity verification required
 - **Models:**
-  - `Qwen/Qwen3-30B-A3B-Instruct-2507`
-  - `Qwen/Qwen3-30B-A3B-Thinking-2507`
-  - `Qwen/Qwen3-235B-A22B-Instruct-2507`
-  - `Qwen/Qwen3-235B-A22B-Thinking-2507`
-  - `Qwen/Qwen3-Coder-30B-A3B-Instruct`
-  - `ZhipuAI/GLM-4.5`
-  - `ZhipuAI/GLM-4.6`
+  - `deepseek-ai/DeepSeek-V4-Pro-0813`
+  - `deepseek-ai/DeepSeek-V4.1-Flash-1017`
+  - `deepseek-ai/DeepSeek-V4.1-Flash-1214`
+  - `Qwen/Qwen3.5-27B`
+  - `Qwen/Qwen3.5-35B-A3B`
+  - `Qwen/Qwen3.5-122B-A10B`
+  - `Qwen/Qwen3.5-397B-A17B`
+  - `Qwen/Qwen3.8-27B`
+  - `Qwen/Qwen3.8-Flash-Next`
+  - `Qwen/Qwen4-35B-A3B`
+  - `ZhipuAI/GLM-5.2`
 
 ### [NovAI](https://aiapi-pro.com)
 
@@ -408,7 +426,6 @@
 - **Rate Limits:** Unknown
 - **Models:**
   - `minimaxai/minimax-m3.1-flash`
-  - `mistralai/mistral-large-4-1t-a52b`
   - `moonshotai/kimi-k3.1-pro`
   - `nvidia/ising-calibration-1.5-31b`
   - `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`
@@ -418,6 +435,7 @@
   - `nvidia/nemotron-3.5-super-vl-120b-a12b`
   - `nvidia/riva-translate-4b-instruct-v2`
   - `poolside/laguna-xs-2.1`
+  - `qwen/qwen4-35b-a3b`
   - `stepfun-ai/step-5-preview`
   - `thinkingmachines/inkling-2-mini`
   - `thinkingmachines/inkling-2-small`
@@ -437,7 +455,6 @@
   - `muse-ember-1.1-free`
   - `nemotron-3.5-lightning-free`
   - `nemotron-3.5-super-vl-free`
-  - `seaglass-alpha-free`
   - `subq-savant-1.4-free`
 
 ### [OpenRouter](https://openrouter.ai/models)
@@ -448,24 +465,25 @@
   - `google/gemma-4-26b-a4b-it:free`
   - `google/gemma-4-31b-it:free`
   - `liquid/lfm-3-1.7b:free`
-  - `meta/muse-ember-1.1:free`
   - `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`
   - `nvidia/nemotron-3-ultra-550b-a55b:free`
   - `nvidia/nemotron-3.5-lightning:free`
   - `nvidia/nemotron-3.5-super-vl:free`
   - `openrouter/free`
+  - `prime-intellect/intellect-4:free`
   - `recursive/flint-v1.1:free`
+  - `scaledown/toolcall-fast:free`
   - `scaledown/toolcall:free`
+  - `z-ai/glm-5.3:free`
 
 ### [OrcaRouter](https://www.orcarouter.ai/models?price=free)
 
 - **API:** [https://api.orcarouter.ai/v1](https://api.orcarouter.ai/v1)
 - **Rate Limits:** Dynamic
 - **Models:**
-  - `deepseek/deepseek-v4-flash-free`
+  - `deepseek/deepseek-v4.1-flash-1214-free`
   - `orcarouter/auto`
   - `orcarouter/free`
-  - `tencent/hy3-free`
   - `z-ai/glm-5.3-flash-free`
 
 ### [Requesty](https://www.requesty.ai/free-models)
@@ -500,40 +518,7 @@
   - `kimi-k3`
   - `sensenova-6.8-flash`
   - `sensenova-6.8-flash-lite`
-
-### [Vercel AI Gateway](https://vercel.com/ai-gateway/models?sortField=inputCost&sortDirection=asc&q=free)
-
-- **API:** [https://ai-gateway.vercel.sh/v1](https://ai-gateway.vercel.sh/v1)
-- **Rate Limits:** $5 monthly credit
-- **Models:**
-  - `meta/muse-ember-1.1`
-  - `nvidia/nemotron-3.5-lightning-free`
-  - `recursive/flint-v1.1`
-  - `reflection/beam-contributor`
-  - `scaledown/toolcall`
-  - `stealth/glyph-cluster`
-  - `subquadratic/subq-savant-1.4`
-
-### [Z.AI](https://z.ai)
-
-- **API:** [https://api.z.ai/api/paas/v4](https://api.z.ai/api/paas/v4)
-- **Rate Limits:** Unknown
-- **Models:**
-  - `glm-4.5-flash`
-  - `glm-4.6v-flash`
-  - `glm-4.7-flash`
-
-### [地心网络 / DXNT](https://www.dxnt.com/free)
-
-- **API:** [https://www.dxnt.com/v1](https://www.dxnt.com/v1)
-- **Rate Limits:** RPD 100
-- **Models:**
-  - `gemma4-26b-a4b`
-  - `glm-4.7-flash`
-  - `nemotron-3-nano-omni`
-  - `Qwen3.8-27B`
-  - `Qwen3.8-Flash-Next`
-  - `qwen4-35b-a3b`
+  - `sensenova-6.9-flash`
 
 ### [硅基流动 / SiliconFlow](https://siliconflow.cn)
 
@@ -545,12 +530,32 @@
   - `Qwen/Qwen3-8B`
   - `Qwen/Qwen3.5-4B`
 
+### [Vercel AI Gateway](https://vercel.com/ai-gateway/models?sortField=inputCost&sortDirection=asc&q=free)
+
+- **API:** [https://ai-gateway.vercel.sh/v1](https://ai-gateway.vercel.sh/v1)
+- **Rate Limits:** $5 monthly credit
+- **Models:**
+  - `nvidia/nemotron-3.5-lightning-free`
+  - `recursive/flint-v1.1`
+  - `reflection/beam-contributor`
+  - `scaledown/toolcall`
+  - `stealth/glyph-cluster`
+
 ### [讯飞星火 / Iflytek Spark](https://console.xfyun.cn/)
 
 - **API:** [https://spark-api-open.xf-yun.com/v1](https://spark-api-open.xf-yun.com/v1)
 - **Rate Limits:** RPS 2
 - **Models:**
   - `lite`
+
+### [Z.AI](https://z.ai)
+
+- **API:** [https://api.z.ai/api/paas/v4](https://api.z.ai/api/paas/v4)
+- **Rate Limits:** Unknown
+- **Models:**
+  - `glm-4.5-flash`
+  - `glm-4.6v-flash`
+  - `glm-4.7-flash`
 
 <!-- AUTOGEN_END -->
 

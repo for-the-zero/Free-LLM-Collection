@@ -194,7 +194,7 @@ async function fromApi(provider: ProviderFileType, models: Extract<ProviderFileT
     return group;
 }
 
-async function resolveProvider(provider: ProviderFileType, env: Record<string, string>): Promise<FlcjsonType[number]> {
+async function resolveProvider(provider: ProviderFileType, env: Record<string, string>): Promise<FlcProvider> {
     let groups: ModelGroup[];
 
     if (typeof provider.groups === "function") {
@@ -229,7 +229,7 @@ async function resolveProvider(provider: ProviderFileType, env: Record<string, s
     return { ...base, groups };
 }
 
-function readmeBlock(provider: FlcjsonType[number]) {
+function readmeBlock(provider: FlcProvider) {
     const api = provider.api
         ? /[{}]/.test(provider.api) ? `\`${provider.api}\`` : `[${provider.api}](${provider.api})`
         : "-";
@@ -297,7 +297,7 @@ async function updateReadme(providers: FlcjsonType, entries: FileinfoEntry[], en
     if (!current.includes(start) || !current.includes(end)) {
         throw new Error("README.md is missing AUTOGEN markers");
     }
-    const block = `${start}\n\n${providers.map(readmeBlock).join("\n\n")}\n\n${end}`;
+    const block = `${start}\n\n${Object.values(providers).map(readmeBlock).join("\n\n")}\n\n${end}`;
     current = current.replace(/<!-- AUTOGEN_START -->[\s\S]*?<!-- AUTOGEN_END -->/, block);
 
     const fileinfo = fileinfoBlock(entries, envKeys);
@@ -318,16 +318,17 @@ async function loadProvider(file: string): Promise<ProviderFileType> {
 async function main() {
     const env = await loadEnv();
     const files = (await readdir(providersDir)).filter(file => file.endsWith(".json") || file.endsWith(".ts") || file.endsWith(".js"));
+    // provider 的 id 就是文件名（去掉扩展名），也是 flc.json 的键
+    const idOf = (file: string) => file.replace(/\.(json|ts|js)$/, "");
     // 预拉 models.dev（只发一次的共享 promise），与下面各 provider 的请求并行；失败由用到它的任务自行报 skip/keep
     void getModelsDev().catch(() => {});
 
     // 刷新失败（如缺少 key）时沿用旧 flc.json 中的条目，避免 provider 从目录中消失
     // When a provider fails to refresh (e.g. missing key), keep its previous flc.json entry instead of dropping it
-    let previous: FlcjsonType = [];
+    let previous: FlcjsonType = {};
     try {
         previous = JSON.parse(await readFile(flcPath, "utf8")) as FlcjsonType;
     } catch {}
-    const previousByName = new Map(previous.map(provider => [provider.name, provider]));
 
     // 每个 provider 在各自的异步任务完成时立即输出一行日志，不等全部结束后再汇总
     const settled = await Promise.allSettled(files.map(async file => {
@@ -352,7 +353,7 @@ async function main() {
                 console.log(`[skip] ${file}: disabled`);
                 return { resolved: undefined, entry: { file, kind, disabled: true } };
             }
-            const old = provider ? previousByName.get(provider.name) : undefined;
+            const old = previous[idOf(file)];
             if (provider && old) {
                 console.warn(`[keep] ${file}: ${reason}; kept previous entry`);
                 return { resolved: old, entry: { file, kind } };
@@ -362,23 +363,26 @@ async function main() {
         }
     }));
 
-    const providers: FlcjsonType = [];
+    const providers: FlcjsonType = {};
     const entries: FileinfoEntry[] = [];
     for (const [index, result] of settled.entries()) {
+        const file = files[index]!;
         if (result.status !== "fulfilled") {
-            console.warn(`[skip] ${files[index]}: ${result.reason instanceof Error ? result.reason.message : result.reason}`);
+            console.warn(`[skip] ${file}: ${result.reason instanceof Error ? result.reason.message : result.reason}`);
             continue;
         }
-        if (result.value.resolved) providers.push(result.value.resolved);
+        if (result.value.resolved) providers[idOf(file)] = result.value.resolved;
         if (result.value.entry) entries.push(result.value.entry);
     }
 
-    if (providers.length === 0) throw new Error("no providers resolved; keeping existing flc.json and README.md");
-    providers.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+    const ids = Object.keys(providers);
+    if (ids.length === 0) throw new Error("no providers resolved; keeping existing flc.json and README.md");
+    const sorted: FlcjsonType = {};
+    for (const id of ids.sort((a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" }))) sorted[id] = providers[id]!;
     entries.sort((a, b) => a.file.localeCompare(b.file, "en", { numeric: true }));
-    await writeFile(flcPath, `${JSON.stringify(providers, null, 2)}\n`, "utf8");
-    await updateReadme(providers, entries, Object.keys(env).sort());
-    console.log(`Wrote ${providers.length} providers to flc.json and README.md`);
+    await writeFile(flcPath, `${JSON.stringify(sorted, null, 2)}\n`, "utf8");
+    await updateReadme(sorted, entries, Object.keys(env).sort());
+    console.log(`Wrote ${ids.length} providers to flc.json and README.md`);
 }
 
 await main();

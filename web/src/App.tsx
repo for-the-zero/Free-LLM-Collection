@@ -1,7 +1,8 @@
 import { M3eAppBar } from "@m3e/react/app-bar";
 import { M3eIconButton } from "@m3e/react/icon-button";
 import { M3eIcon } from "@m3e/react/icon";
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
+import { Fragment, type ComponentChild } from "preact";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { M3eDrawerContainer, M3eDrawerToggle, type M3eDrawerContainerElement } from "@m3e/react/drawer-container";
 import { M3eNavMenu, M3eNavMenuItemGroup, M3eNavMenuItem } from "@m3e/react/nav-menu";
 import { M3eHeading } from "@m3e/react/heading";
@@ -16,7 +17,7 @@ import flcJson from "../../flc.json";
 import { M3eSnackbar } from "@m3e/react/snackbar";
 import { M3eFormField } from "@m3e/react/form-field";
 
-const providers = flcJson as unknown as FlcjsonType;
+const providers = Object.values(flcJson as unknown as FlcjsonType);
 
 const KEYS_STORAGE = "flcweb_keys";
 
@@ -56,7 +57,7 @@ type FilterState = { on: boolean; unknown: boolean; lo: number; hi: number };
 
 const RATE_KEYS = RATE_UNITS.map(([key]) => key);
 
-const modelCount = (provider: FlcjsonType[number]) => provider.groups.reduce((sum, group) => sum + Object.keys(group.models).length, 0);
+const modelCount = (provider: FlcProvider) => provider.groups.reduce((sum, group) => sum + Object.keys(group.models).length, 0);
 
 function niceMax(value: number) {
     if (value <= 10) return Math.max(1, value);
@@ -118,7 +119,7 @@ function ModelTip({ model, tipId, isZh }: { model: ModelsInGroup[string] | undef
         model.ctx_length ? `${isZh ? '最长上下文' : 'Context'} ${model.ctx_length}` : "",
     ].filter(Boolean).join(" · ");
 
-    const parts: ReactElement[] = [];
+    const parts: ComponentChild[] = [];
     if (mods.length > 0) parts.push(<div key="mods" className="flex flex-col gap-1 text-[15px]">
         <span>{isZh ? '其它支持输入模态' : 'Other input modalities'}</span>
         <span className="flex flex-row gap-1 text-[18px]">{mods.map(icon => <M3eIcon key={icon} name={icon} />)}</span>
@@ -130,7 +131,7 @@ function ModelTip({ model, tipId, isZh }: { model: ModelsInGroup[string] | undef
     if (small) parts.push(<div key="small" className="text-xs opacity-70">{small}</div>);
     if (parts.length === 0) return null;
 
-    return <M3eRichTooltip htmlFor={tipId}>
+    return <M3eRichTooltip htmlFor={tipId} position="below">
         {text && <span slot="subhead">{text}</span>}
         <div className="flex flex-col gap-1">
             {parts.map((part, i) => <Fragment key={i}>{i > 0 && <M3eDivider className="my-1"/>}{part}</Fragment>)}
@@ -138,7 +139,7 @@ function ModelTip({ model, tipId, isZh }: { model: ModelsInGroup[string] | undef
     </M3eRichTooltip>;
 }
 
-function ProviderCard({ provider, index, isZh, needles, firstKey, onOpenKeys }: { provider: FlcjsonType[number]; index: number; isZh: boolean; needles: string[]; firstKey?: string; onOpenKeys: () => void }) {
+function ProviderCard({ provider, index, isZh, needles, firstKey, onOpenKeys }: { provider: FlcProvider; index: number; isZh: boolean; needles: string[]; firstKey?: string; onOpenKeys: () => void }) {
     const copy = (text: string) => copyText(text, isZh);
     const hit = (id: string) => needles.length > 0 && containsAll(tokens(id, false), needles);
     const tip = isZh
@@ -321,7 +322,7 @@ export function App() {
         return () => target.removeEventListener("scroll", update);
     }, [visible]);
 
-    return <M3eDrawerContainer ref={drawerRef} start-mode="auto" end-mode="over" end={drawerMode !== null} onChange={event => { if (!(event.currentTarget as M3eDrawerContainerElement).end) setDrawerMode(null); }} className="h-full">
+    return <M3eDrawerContainer ref={drawerRef} start-mode="auto" end-mode="auto" end={drawerMode !== null} onChange={event => { if (!(event.currentTarget as M3eDrawerContainerElement).end) setDrawerMode(null); }} className="h-full">
         <div slot="start" id="toc-drawer" className="max-w-[75vw]">
             <M3eNavMenu>
                 <M3eNavMenuItemGroup>
@@ -351,7 +352,7 @@ export function App() {
                 {currentKeys.map((key, i) => <div key={i} className="flex flex-row items-center gap-2">
                     <M3eFormField className="flex-1 min-w-0" hideSubscript="always">
                         <label slot="label" htmlFor={`key-input-${i}`}>{`${isZh ? '密钥' : 'Key'} ${i + 1}`}</label>
-                        <input id={`key-input-${i}`} value={key} placeholder="sk-..." onChange={event => keyTarget && changeKeys(keyTarget, currentKeys.map((item, j) => (j === i ? event.target.value : item)))} />
+                        <input id={`key-input-${i}`} value={key} placeholder="sk-..." onChange={event => keyTarget && changeKeys(keyTarget, currentKeys.map((item, j) => (j === i ? (event.target as HTMLInputElement).value : item)))} />
                     </M3eFormField>
                     <M3eButtonGroup>
                         <M3eIconButton disabled={!key} onClick={() => copyText(key, isZh)}><M3eIcon name="content_copy" /></M3eIconButton>
@@ -419,7 +420,7 @@ export function App() {
             <div className="flex flex-row items-center gap-2">
                 <M3eSearchBar clearable className="flex-1" onClear={() => setQuery("")}>
                     <M3eIcon name="search" slot="leading" />
-                    <input slot="input" placeholder="Search..." onChange={(event) => setQuery(event.target.value)} />
+                    <input slot="input" placeholder="Search..." onChange={(event) => setQuery((event.target as HTMLInputElement).value)} />
                 </M3eSearchBar>
                 <M3eIconButton toggle selected={drawerMode === "filter"} id="filter-open" onClick={() => setDrawerMode(drawerMode === "filter" ? null : "filter")}>
                     <M3eIcon name="filter_list" />

@@ -76,7 +76,8 @@ interface ProviderMeta<GroupType>{
     groups: GroupType;
 }
 
-type FlcjsonType = ProviderMeta<ModelGroup[]>[];
+type FlcProvider = ProviderMeta<ModelGroup[]>;
+type FlcjsonType = Record<string, FlcProvider>;
 type ProviderFileType = ProviderMeta< // json或js/ts
     ModelGroup[] | {
         type: 'manual_quick_ref';

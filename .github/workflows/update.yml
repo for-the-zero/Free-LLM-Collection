@@ -1,0 +1,51 @@
+name: Update
+
+on:
+  schedule:
+    # 周一/周三/周五 12:00 北京时间 (UTC 04:00)
+    - cron: "0 4 * * 1,3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write # 提交更新结果
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+        working-directory: web
+      # 缺少 key 的 provider 会因 [keep] 保留旧条目，不会从 flc.json 里消失
+      - run: bun run update && bun run build
+        working-directory: web
+        # 仓库 secrets 缺哪个就留空，对应的 provider 走 [keep]
+        env:
+          COHERE_KEY: ${{ secrets.COHERE_KEY }}
+          ONOMEO_KEY: ${{ secrets.ONOMEO_KEY }}
+          RUNCRATE_KEY: ${{ secrets.RUNCRATE_KEY }}
+          MODELSCOPE_KEY: ${{ secrets.MODELSCOPE_KEY }}
+          KILO_KEY: ${{ secrets.KILO_KEY }}
+          FREEAIAPIKEY_KEY: ${{ secrets.FREEAIAPIKEY_KEY }}
+          CHATANYWHERE_KEY: ${{ secrets.CHATANYWHERE_KEY }}
+          AIBBS_KEY: ${{ secrets.AIBBS_KEY }}
+          HANZO_KEY: ${{ secrets.HANZO_KEY }}
+          SENSENOVA_KEY: ${{ secrets.SENSENOVA_KEY }}
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+          NOVAI_KEY: ${{ secrets.NOVAI_KEY }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "Updated: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S')"
+          git push

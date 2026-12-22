@@ -14,13 +14,10 @@
     "@m3e/icons": "^1.0.23",
     "@m3e/react": "^2.12.1",
     "bun-plugin-tailwind": "^0.1.2",
-    "react": "^19",
-    "react-dom": "^19",
+    "preact": "^11.3.0",
     "tailwindcss": "^4.1.11"
   },
   "devDependencies": {
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
     "@types/bun": "latest"
   },
   "peerDependencies": {
