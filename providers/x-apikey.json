@@ -1,0 +1,16 @@
+{
+  "name": "X-APIKEY",
+  "website": "https://x-apikey.com",
+  "api": "https://api.x-apikey.com/v1/",
+  "groups": {
+    "type": "modelsdev",
+    "ratelimits": {
+      "rpd": 100,
+      "tpd": 3000000,
+      "shared": false
+    },
+    "provider_name_regex_match": "^x-apikey$",
+    "model_id_regex_match": "^(deepseek-v4\\.1-flash-1017|hy4-flash)$",
+    "ex_limits_en": "Daily Free Token check-in: 100 req/day and 3,000,000 tokens/model/day for deepseek-v4.1-flash-1017 and hy4-flash; reset 00:00 UTC+7; CAPTCHA required; referral bonus +50 requests and +2,000,000 tokens"
+  }
+}
