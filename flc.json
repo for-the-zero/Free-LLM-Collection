@@ -677,16 +677,6 @@
           "shared": true
         },
         "models": {
-          "gemma4-26b-a4b": {
-            "thinking": [
-              "toggle"
-            ],
-            "ctx_length": 262144,
-            "max_tokens": 32768,
-            "vision": true,
-            "video": false,
-            "audio": false
-          },
           "glm-4.7-flash": {
             "thinking": [
               "toggle"
@@ -697,33 +687,6 @@
             "video": false,
             "audio": false
           },
-          "nemotron-3-nano-omni": {
-            "thinking": [
-              "none",
-              "low",
-              "medium",
-              "high",
-              "max"
-            ],
-            "ctx_length": 65536,
-            "max_tokens": 65536,
-            "vision": true,
-            "video": true,
-            "audio": false
-          },
-          "Qwen3.8-27B": {
-            "thinking": [
-              "none",
-              "low",
-              "medium",
-              "xhigh"
-            ],
-            "ctx_length": 1000000,
-            "max_tokens": 131072,
-            "vision": true,
-            "video": false,
-            "audio": false
-          },
           "Qwen3.8-Flash-Next": {
             "thinking": [
               "low",
@@ -731,9 +694,9 @@
               "xhigh"
             ],
             "ctx_length": 262144,
-            "max_tokens": 32768,
+            "max_tokens": 131072,
             "vision": true,
-            "video": false,
+            "video": true,
             "audio": false
           },
           "qwen4-35b-a3b": {
@@ -1287,10 +1250,10 @@
           },
           "nvidia/nemotron-3-ultra-550b-a55b": {
             "thinking": [
-              "toggle"
+              "on"
             ],
-            "ctx_length": 262144,
-            "max_tokens": 128000,
+            "ctx_length": 512288,
+            "max_tokens": 65536,
             "vision": false,
             "video": false,
             "audio": false
@@ -1317,10 +1280,12 @@
           },
           "nvidia/nemotron-3.5-super-vl-120b-a12b": {
             "thinking": [
-              "toggle"
+              "none",
+              "medium",
+              "high"
             ],
-            "ctx_length": 1048576,
-            "max_tokens": 1048576,
+            "ctx_length": 262144,
+            "max_tokens": 16384,
             "vision": true,
             "video": true,
             "audio": false
@@ -1922,6 +1887,16 @@
             "ctx_length": 1048576,
             "max_tokens": 1048576,
             "vision": true,
+            "video": false,
+            "audio": false
+          },
+          "Motif-Technologies/Motif-3": {
+            "thinking": [
+              "toggle"
+            ],
+            "ctx_length": 262144,
+            "max_tokens": 262144,
+            "vision": false,
             "video": false,
             "audio": false
           },
@@ -3551,6 +3526,22 @@
             "video": false,
             "audio": false
           },
+          "particle-ai/particle-1:free": {
+            "thinking": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "ctx_length": 1048576,
+            "max_tokens": 131072,
+            "vision": true,
+            "video": false,
+            "audio": false
+          },
           "prime-intellect/intellect-4:free": {
             "thinking": [
               "low",
@@ -3569,14 +3560,6 @@
             ],
             "ctx_length": 262144,
             "max_tokens": 235929,
-            "vision": false,
-            "video": false,
-            "audio": false
-          },
-          "scaledown/toolcall-fast:free": {
-            "thinking": [],
-            "ctx_length": 100000,
-            "max_tokens": 90000,
             "vision": false,
             "video": false,
             "audio": false

@@ -126,10 +126,7 @@
 - **API:** [https://www.dxnt.com/v1](https://www.dxnt.com/v1)
 - **Rate Limits:** RPD 100
 - **Models:**
-  - `gemma4-26b-a4b`
   - `glm-4.7-flash`
-  - `nemotron-3-nano-omni`
-  - `Qwen3.8-27B`
   - `Qwen3.8-Flash-Next`
   - `qwen4-35b-a3b`
 
@@ -275,6 +272,7 @@
   - `moonshotai/Kimi-K2.7-Code`
   - `moonshotai/Kimi-K3`
   - `moonshotai/Kimi-K3.1-Pro`
+  - `Motif-Technologies/Motif-3`
   - `NousResearch/Hermes-4-405B`
   - `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16`
   - `nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8`
@@ -470,9 +468,9 @@
   - `nvidia/nemotron-3.5-lightning:free`
   - `nvidia/nemotron-3.5-super-vl:free`
   - `openrouter/free`
+  - `particle-ai/particle-1:free`
   - `prime-intellect/intellect-4:free`
   - `recursive/flint-v1.1:free`
-  - `scaledown/toolcall-fast:free`
   - `scaledown/toolcall:free`
   - `z-ai/glm-5.3:free`
 
@@ -574,8 +572,6 @@ Models Updated:
 **By API**
 
 [`aibbs.json`](./providers/aibbs.json) · [`chatanywhere.json`](./providers/chatanywhere.json) · [`freeaiapikey.json`](./providers/freeaiapikey.json) · [`kilo.json`](./providers/kilo.json)
-
-> **`.env` keys**: `AIBBS_KEY` · `CHATANYWHERE_KEY` · `COHERE_KEY` · `FREEAIAPIKEY_KEY` · `HANZO_KEY` · `KILO_KEY` · `MODELSCOPE_KEY` · `NOVAI_KEY` · `ONOMEO_KEY` · `OPENCODE_KEY` · `RUNCRATE_KEY` · `SENSENOVA_KEY`
 
 **By Models.Dev**
 
