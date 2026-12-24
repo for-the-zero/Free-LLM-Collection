@@ -616,3 +616,4 @@ Models Updated:
 - [Artifical Analysis](https://artificialanalysis.ai/leaderboards/models)
 - [LMArena](https://arena.ai/leaderboard)
 - [Models Rank](https://modelsrank.org/)
+- [SuperIndex](https://superindex.app/)
