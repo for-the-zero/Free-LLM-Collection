@@ -133,28 +133,34 @@
         "models": {
           "deepseek-chat": {
             "thinking": [],
-            "ctx_length": 128000,
-            "max_tokens": 8192,
+            "ctx_length": 131072,
+            "max_tokens": 131072,
             "vision": false,
             "video": false,
             "audio": false
           },
           "deepseek-v3.2": {
             "thinking": [
-              "toggle"
+              "none",
+              "low",
+              "medium",
+              "high"
             ],
             "ctx_length": 160000,
-            "max_tokens": 16384,
-            "vision": true,
+            "max_tokens": 32768,
+            "vision": false,
             "video": false,
             "audio": false
           },
           "deepseek-v4-pro": {
             "thinking": [
-              "on"
+              "none",
+              "low",
+              "high",
+              "max"
             ],
             "ctx_length": 1000000,
-            "max_tokens": 65536,
+            "max_tokens": 384000,
             "vision": false,
             "video": false,
             "audio": false
@@ -162,8 +168,11 @@
           "deepseek-v4.1-flash": {
             "thinking": [
               "none",
+              "minimal",
               "low",
+              "medium",
               "high",
+              "xhigh",
               "max"
             ],
             "ctx_length": 1048576,
@@ -174,12 +183,11 @@
           },
           "deepseek-v4.1-flash-1017": {
             "thinking": [
-              "none",
               "low",
               "high",
               "max"
             ],
-            "ctx_length": 1048576,
+            "ctx_length": 1000000,
             "max_tokens": 384000,
             "vision": true,
             "video": false,
@@ -191,7 +199,7 @@
               "high",
               "max"
             ],
-            "ctx_length": 1048576,
+            "ctx_length": 1000000,
             "max_tokens": 384000,
             "vision": true,
             "video": false,
@@ -207,7 +215,7 @@
           },
           "gpt-4.1": {
             "thinking": [],
-            "ctx_length": 1000000,
+            "ctx_length": 1047576,
             "max_tokens": 32768,
             "vision": true,
             "video": false,
@@ -215,7 +223,7 @@
           },
           "gpt-4.1-mini": {
             "thinking": [],
-            "ctx_length": 1000000,
+            "ctx_length": 1047576,
             "max_tokens": 32768,
             "vision": true,
             "video": false,
@@ -240,11 +248,9 @@
           "gpt-5.1": {
             "thinking": [
               "none",
-              "minimal",
               "low",
               "medium",
-              "high",
-              "xhigh"
+              "high"
             ],
             "ctx_length": 400000,
             "max_tokens": 128000,
@@ -255,10 +261,10 @@
           "gpt-5.2": {
             "thinking": [
               "none",
-              "minimal",
               "low",
               "medium",
-              "high"
+              "high",
+              "xhigh"
             ],
             "ctx_length": 400000,
             "max_tokens": 128000,
@@ -272,7 +278,7 @@
               "low",
               "medium",
               "high",
-              "xhigh"
+              "max"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
@@ -286,7 +292,7 @@
               "low",
               "medium",
               "high",
-              "xhigh"
+              "max"
             ],
             "ctx_length": 400000,
             "max_tokens": 128000,
@@ -300,7 +306,7 @@
               "low",
               "medium",
               "high",
-              "xhigh"
+              "max"
             ],
             "ctx_length": 400000,
             "max_tokens": 128000,
@@ -314,7 +320,7 @@
               "low",
               "medium",
               "high",
-              "xhigh"
+              "max"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
@@ -328,10 +334,9 @@
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
-            "ctx_length": 1000000,
+            "ctx_length": 1050000,
             "max_tokens": 128000,
             "vision": true,
             "video": false,
@@ -346,7 +351,7 @@
               "xhigh",
               "max"
             ],
-            "ctx_length": 1000000,
+            "ctx_length": 1050000,
             "max_tokens": 128000,
             "vision": true,
             "video": false,
@@ -358,10 +363,9 @@
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
-            "ctx_length": 1000000,
+            "ctx_length": 1050000,
             "max_tokens": 128000,
             "vision": true,
             "video": false,
@@ -369,10 +373,10 @@
           },
           "gpt-6-astra": {
             "thinking": [
+              "none",
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -387,7 +391,6 @@
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -402,26 +405,25 @@
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
-            "vision": false,
+            "vision": true,
             "video": false,
             "audio": false
           },
           "gpt-6.1-sol": {
             "thinking": [
+              "none",
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
-            "vision": false,
+            "vision": true,
             "video": false,
             "audio": false
           },
@@ -431,49 +433,48 @@
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
-            "vision": false,
+            "vision": true,
             "video": false,
             "audio": false
           },
           "gpt-6.2-astra": {
             "thinking": [
+              "none",
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
-            "vision": false,
+            "vision": true,
             "video": false,
             "audio": false
           },
           "gpt-6.2-sol": {
             "thinking": [
+              "none",
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
             "max_tokens": 128000,
-            "vision": false,
+            "vision": true,
             "video": false,
             "audio": false
           },
           "gpt-6.3-astra": {
             "thinking": [
+              "none",
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
             ],
             "ctx_length": 1050000,
@@ -2633,7 +2634,7 @@
               "high"
             ],
             "ctx_length": 1000000,
-            "max_tokens": 65536,
+            "max_tokens": 65000,
             "vision": false,
             "video": false,
             "audio": false
@@ -2659,6 +2660,22 @@
             "video": false,
             "audio": false
           },
+          "particle-ai/particle-1:free": {
+            "thinking": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "ctx_length": 1048576,
+            "max_tokens": 131072,
+            "vision": true,
+            "video": false,
+            "audio": false
+          },
           "prime-intellect/intellect-4:free": {
             "thinking": [
               "low",
@@ -2677,14 +2694,6 @@
             ],
             "ctx_length": 262144,
             "max_tokens": 235929,
-            "vision": false,
-            "video": false,
-            "audio": false
-          },
-          "scaledown/toolcall-fast:free": {
-            "thinking": [],
-            "ctx_length": 100000,
-            "max_tokens": 90000,
             "vision": false,
             "video": false,
             "audio": false
@@ -3433,19 +3442,7 @@
             ],
             "ctx_length": 1048576,
             "max_tokens": 131072,
-            "vision": true,
-            "video": false,
-            "audio": false
-          },
-          "subq-savant-1.4-free": {
-            "thinking": [
-              "low",
-              "high",
-              "max"
-            ],
-            "ctx_length": 4194304,
-            "max_tokens": 4194304,
-            "vision": true,
+            "vision": false,
             "video": false,
             "audio": false
           }
