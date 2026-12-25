@@ -313,6 +313,7 @@
   - `Sao10K/L3-8B-Lunaris-v1`
   - `tencent/Hy4`
   - `tencent/Hy4-flash`
+  - `tencent/Hy4.1-flash`
   - `thinkingmachines/Inkling`
   - `thinkingmachines/Inkling-2-Mini`
   - `thinkingmachines/Inkling-2-Small`
@@ -328,6 +329,7 @@
   - `zai-org/GLM-5.2`
   - `zai-org/GLM-5.3`
   - `zai-org/GLM-5.3-Flash`
+  - `zai-org/GLM-5.4`
 
 ### [Intern AI](https://chat.intern-ai.org.cn)
 
