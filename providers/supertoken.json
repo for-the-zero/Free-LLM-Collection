@@ -1,0 +1,22 @@
+{
+  "name": "SuperToken",
+  "website": "https://std.ai.id",
+  "api": "https://std.ai.id/v1",
+  "ex_tip_zh": "兼容 OpenAI 与 Anthropic 双协议的多模型 API 中转平台（文档：https://std.ai.id/docs，定价：https://std.ai.id/pricing）；提供部分免费模型如 st/deepseek-v4.1-flash-free 与 st/MiniMaxAI/MiniMax-M2.7:FREE（非全站免费，具体可用状态与限额以官网价格页实时显示为准）；付费模型支持 USDT TRC20 / IDR 预付按量计费。",
+  "ex_tip_en": "OpenAI- and Anthropic-compatible multi-model AI API relay (docs: https://std.ai.id/docs, pricing: https://std.ai.id/pricing). Includes free models such as st/deepseek-v4.1-flash-free and st/MiniMaxAI/MiniMax-M2.7:FREE (not site-wide free; live availability and limits per pricing page); paid models support USDT TRC20 / IDR prepaid billing.",
+  "groups": [
+    {
+      "type": "manual_quick_ref",
+      "ratelimits": {
+        "unknown": true,
+        "ex_limits_zh": "免费模型限额以 https://std.ai.id/pricing 实时标注为准；开放官网注册，无需海外美元信用卡",
+        "ex_limits_en": "Free model limits per live https://std.ai.id/pricing page; open signup without USD credit card",
+        "shared": true
+      },
+      "models": {
+        "st/deepseek-v4.1-flash-free": {},
+        "st/MiniMaxAI/MiniMax-M2.7:FREE": {}
+      }
+    }
+  ]
+}
