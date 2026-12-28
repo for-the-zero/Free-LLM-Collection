@@ -1,0 +1,25 @@
+{
+  "name": "YisamaAPI",
+  "website": "https://api.yisama.asia/register",
+  "api": "https://api.yisama.asia/v1",
+  "ex_tip_zh": "兼容 OpenAI 接口，支持每日签到。QQ 注册另赠 1 美元站内额度，永久有效，用完为止。以下为模型系列示例，免费范围以当天可用分组为准。价格：https://api.yisama.asia/pricing",
+  "ex_tip_en": "OpenAI-compatible API with daily check-in. Signing up via QQ adds $1 in credit that never expires. Model families are examples. Check today's available groups for free access. Pricing: https://api.yisama.asia/pricing",
+  "groups": [
+    {
+      "ratelimits": {
+        "tpd": 10000000,
+        "shared": true,
+        "ex_limits_zh": "全站共享，先到先得，当日用完即止",
+        "ex_limits_en": "One site-wide pool, first come, first served until exhausted for the day"
+      },
+      "models": {
+        "GPT": null,
+        "Claude": null,
+        "Gemini": null,
+        "DeepSeek": null,
+        "Grok": null
+      },
+      "ellipsis": true
+    }
+  ]
+}
