@@ -204,13 +204,20 @@
   - `hanzo/zen`
   - `minimaxai/minimax-m3.1-flash`
   - `mistralai/mistral-large-4-1t-a52b`
+  - `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`
   - `nvidia/nemotron-3-ultra-550b-a55b`
   - `nvidia/nemotron-3.5-bolt-e4b`
   - `nvidia/nemotron-3.5-lightning-30b-a3b`
   - `nvidia/nemotron-3.5-super-vl-120b-a12b`
-  - `zen-bolt`
+  - `poolside/laguna-xs-2.1`
+  - `qwen/qwen4-35b-a3b`
+  - `stepfun-ai/step-5-preview`
+  - `thinkingmachines/inkling-2-mini`
+  - `thinkingmachines/inkling-2-small`
+  - `z-ai/glm-5.3-flash`
   - `zen-coder`
   - `zen-vl`
+  - `zen7+kai2`
 
 ### [HuggingFace](https://huggingface.co/models?inference_provider=all&sort=trending)
 
@@ -273,8 +280,6 @@
   - `moonshotai/Kimi-K3`
   - `moonshotai/Kimi-K3.1-Pro`
   - `Motif-Technologies/Motif-3`
-  - `NousResearch/Hermes-4-405B`
-  - `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16`
   - `nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8`
   - `nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16`
   - `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`
@@ -317,7 +322,6 @@
   - `thinkingmachines/Inkling`
   - `thinkingmachines/Inkling-2-Mini`
   - `thinkingmachines/Inkling-2-Small`
-  - `thinkingmachines/Inkling-Small`
   - `tngtech/DeepSeek-TNG-R1T2-Chimera`
   - `XiaomiMiMo/MiMo-V2.6-Flash-MOPD`
   - `XiaomiMiMo/MiMo-V2.6-Flash-RL`
@@ -355,7 +359,6 @@
   - `kilo-auto/free`
   - `liquid/lfm-3-1.7b:free`
   - `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`
-  - `nvidia/nemotron-3-ultra-550b-a55b:free`
   - `nvidia/nemotron-3.5-lightning:free`
   - `nvidia/nemotron-3.5-super-vl:free`
   - `openrouter/free`
@@ -399,17 +402,11 @@
 - **Rate Limits:** RPD 2000
 - **Tip:** 需要身份认证 / Identity verification required
 - **Models:**
-  - `deepseek-ai/DeepSeek-V4-Pro-0813`
   - `deepseek-ai/DeepSeek-V4.1-Flash-1017`
   - `deepseek-ai/DeepSeek-V4.1-Flash-1214`
-  - `Qwen/Qwen3.5-27B`
-  - `Qwen/Qwen3.5-35B-A3B`
-  - `Qwen/Qwen3.5-122B-A10B`
-  - `Qwen/Qwen3.5-397B-A17B`
   - `Qwen/Qwen3.8-27B`
   - `Qwen/Qwen3.8-Flash-Next`
   - `Qwen/Qwen4-35B-A3B`
-  - `ZhipuAI/GLM-5.2`
 
 ### [NovAI](https://aiapi-pro.com)
 
@@ -515,7 +512,6 @@
   - `deepseek-flash`
   - `glm-5.3`
   - `kimi-k3`
-  - `sensenova-6.8-flash`
   - `sensenova-6.8-flash-lite`
   - `sensenova-6.9-flash`
 
@@ -573,8 +569,6 @@ Models Updated:
 **By API**
 
 [`aibbs.json`](./providers/aibbs.json) · [`chatanywhere.json`](./providers/chatanywhere.json) · [`freeaiapikey.json`](./providers/freeaiapikey.json) · [`kilo.json`](./providers/kilo.json)
-
-> **`.env` keys**: `AIBBS_KEY` · `CHATANYWHERE_KEY` · `COHERE_KEY` · `FREEAIAPIKEY_KEY` · `HANZO_KEY` · `KILO_KEY` · `MODELSCOPE_KEY` · `NOVAI_KEY` · `ONOMEO_KEY` · `OPENCODE_KEY` · `RUNCRATE_KEY` · `SENSENOVA_KEY`
 
 **By Models.Dev**
 
