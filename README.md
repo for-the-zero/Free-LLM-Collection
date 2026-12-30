@@ -84,7 +84,6 @@
   - `gpt-5.4-nano`
   - `gpt-5.5`
   - `gpt-5.6-luna`
-  - `gpt-5.6-sol`
   - `gpt-5.6-terra`
   - `gpt-6-astra`
   - `gpt-6-luna`
@@ -293,7 +292,6 @@
   - `Qwen/Qwen2.5-VL-72B-Instruct`
   - `Qwen/Qwen3-14B`
   - `Qwen/Qwen3-30B-A3B`
-  - `Qwen/Qwen3-30B-A3B-Instruct-2507`
   - `Qwen/Qwen3-32B`
   - `Qwen/Qwen3-235B-A22B-Instruct-2507`
   - `Qwen/Qwen3-Coder-30B-A3B-Instruct`
