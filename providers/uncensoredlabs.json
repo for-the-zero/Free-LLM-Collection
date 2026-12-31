@@ -2,43 +2,16 @@
   "name": "UncensoredLabs",
   "website": "https://uncensoredlabs.dev",
   "api": "https://uncensoredlabs.dev/v1",
-  "ex_tip_zh": "无需信用卡，可通过邮箱注册或使用匿名账户密钥。支持 OpenAI Chat Completions、Responses 和 Anthropic Messages。",
-  "ex_tip_en": "No credit card required. Sign up by email or use an anonymous account key. Supports OpenAI Chat Completions, Responses and Anthropic Messages.",
   "groups": [
     {
       "ratelimits": {
         "rpm": 10,
-        "ex_limits_zh": "最多 2 个并发请求",
-        "ex_limits_en": "2 concurrent requests",
+        "concurrency": 2,
         "shared": false
       },
       "models": {
-        "qwen4-35b-a3b-abliterated:free": {
-          "thinking": [],
-          "ctx_length": 262144,
-          "max_tokens": 32768,
-          "vision": false,
-          "video": false,
-          "audio": false
-        }
-      }
-    },
-    {
-      "ratelimits": {
-        "rpm": 10,
-        "ex_limits_zh": "最多 2 个并发请求",
-        "ex_limits_en": "2 concurrent requests",
-        "shared": false
-      },
-      "models": {
-        "mistral-5-nano-abliterated:free": {
-          "thinking": [],
-          "ctx_length": 262144,
-          "max_tokens": 32768,
-          "vision": false,
-          "video": false,
-          "audio": false
-        }
+        "qwen4-35b-a3b-abliterated:free": "alibaba/qwen4-35b-a3b",
+        "mistral-5-nano-abliterated:free": "mistral/mistral-5-nano"
       }
     }
   ]

@@ -8,6 +8,7 @@ const readmePath = join(root, "README.md");
 const modelsDevUrl = "https://models.dev/api.json";
 
 const RATE_UNITS: [keyof RateLimits, string][] = [
+    ["concurrency", "Concurrency"],
     ["rps", "RPS"], ["tps", "TPS"],
     ["rpm", "RPM"], ["tpm", "TPM"],
     ["rph", "RPH"], ["tph", "TPH"],

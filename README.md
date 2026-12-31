@@ -149,6 +149,28 @@
   - `openai/gpt-6.1-sol`
   - `openai/gpt-6.2-sol`
 
+### [Fruit AI Relay（水果 AI 中转站）](https://www.cscxigua.com/)
+
+- **API:** [https://api.cscxigua.com/v1](https://api.cscxigua.com/v1)
+- **Rate Limits:** RPD 500
+- **Models:**
+  - `c/claude-haiku-5-5`
+  - `c/cogview-3-flash`
+  - `c/deepseek-ai/DeepSeek-OCR`
+  - `c/gemma-4-26b-a4b-it`
+  - `c/glm-4-flash-250414`
+  - `c/glm-4.1v-thinking-flash`
+  - `c/glm-4v-flash`
+  - `c/glm-z1-flash`
+  - `c/google-gemma-4-31b-it`
+  - `c/gpt-5.6-luna`
+  - `c/MiniMax-M3.1-Flash`
+  - `c/mistral-small-3-2-24b-instruct`
+  - `c/nvidia-nemotron-3-5-lightning-30b-a3b`
+  - `c/Qwen/Qwen2.5-7B-Instruct`
+  - `c/tencent/Hunyuan-MT-7B`
+  - `c/THUDM/GLM-4-9B-0414`
+
 ### [G4F](https://g4f.dev/)
 
 - **API:** [https://g4f.space/v1](https://g4f.space/v1)
@@ -436,21 +458,6 @@
   - `thinkingmachines/inkling-2-small`
   - `z-ai/glm-5.3-flash`
 
-### [OpenCode Console](https://opencode.ai/v2/docs/console/models/#free-models)
-
-- **API:** [https://opencode.ai/inference/openai/v1](https://opencode.ai/inference/openai/v1)
-- **Rate Limits:** Dynamic
-- **Models:**
-  - `big-pickle`
-  - `deepseek-v4.1-flash-free`
-  - `flint-v1.1-free`
-  - `hy4-flash-free`
-  - `iceman-free`
-  - `mimo-v2.6-flash-free`
-  - `muse-ember-1.1-free`
-  - `nemotron-3.5-lightning-free`
-  - `nemotron-3.5-super-vl-free`
-
 ### [OpenRouter](https://openrouter.ai/models)
 
 - **API:** [https://openrouter.ai/api/v1](https://openrouter.ai/api/v1)
@@ -509,7 +516,6 @@
 - **Models:**
   - `deepseek-flash`
   - `glm-5.3`
-  - `kimi-k3`
   - `sensenova-6.8-flash-lite`
   - `sensenova-6.9-flash`
 
@@ -523,6 +529,22 @@
   - `Qwen/Qwen3-8B`
   - `Qwen/Qwen3.5-4B`
 
+### [TensorNet App](https://api.tensornet.app/)
+
+- **API:** [https://api.tensornet.app/v1](https://api.tensornet.app/v1)
+- **Rate Limits:** Concurrency 2 | RPM 6 | RPD 200
+- **Tip:** 无需注册，无需Key，不支持工具调用或图片 / No registration and key required, not support function calling and image input
+- **Models:**
+  - `qwen/qwen3-14b`
+
+### [UncensoredLabs](https://uncensoredlabs.dev)
+
+- **API:** [https://uncensoredlabs.dev/v1](https://uncensoredlabs.dev/v1)
+- **Rate Limits:** Concurrency 2 | RPM 10
+- **Models:**
+  - `mistral-5-nano-abliterated:free`
+  - `qwen4-35b-a3b-abliterated:free`
+
 ### [Vercel AI Gateway](https://vercel.com/ai-gateway/models?sortField=inputCost&sortDirection=asc&q=free)
 
 - **API:** [https://ai-gateway.vercel.sh/v1](https://ai-gateway.vercel.sh/v1)
@@ -533,6 +555,17 @@
   - `reflection/beam-contributor`
   - `scaledown/toolcall`
   - `stealth/glyph-cluster`
+
+### [X-APIKEY](https://x-apikey.com)
+
+- **API:** [https://api.x-apikey.com/v1/](https://api.x-apikey.com/v1/)
+- **Rate Limits:** RPD 100 | TPD 3000000 | Require Daily Check-in
+- **Models:**
+  - `deepseek-v4.1-flash-1017`
+  - `deepseek-v4.1-flash-1214`
+  - `glm-5.3-flash`
+  - `hy4-flash`
+  - `qwen3.8-flash`
 
 ### [讯飞星火 / Iflytek Spark](https://console.xfyun.cn/)
 
@@ -562,11 +595,13 @@ Models Updated:
 
 **By JS/TS**
 
-[`dxnt.ts`](./providers/dxnt.ts) · [`gemini.ts`](./providers/gemini.ts) · [`hanzo.ts`](./providers/hanzo.ts) · [`novai.ts`](./providers/novai.ts) · [`opencode.ts`](./providers/opencode.ts) · [`runcrate.ts`](./providers/runcrate.ts) · [`sensenova.ts`](./providers/sensenova.ts)
+[`dxnt.ts`](./providers/dxnt.ts) · [`fruit-ai.ts`](./providers/fruit-ai.ts) · [`gemini.ts`](./providers/gemini.ts) · [`hanzo.ts`](./providers/hanzo.ts) · [`novai.ts`](./providers/novai.ts) · [`runcrate.ts`](./providers/runcrate.ts) · [`sensenova.ts`](./providers/sensenova.ts)
 
 **By API**
 
 [`aibbs.json`](./providers/aibbs.json) · [`chatanywhere.json`](./providers/chatanywhere.json) · [`freeaiapikey.json`](./providers/freeaiapikey.json) · [`kilo.json`](./providers/kilo.json)
+
+> **`.env` keys**: `AIBBS_KEY` · `CHATANYWHERE_KEY` · `COHERE_KEY` · `FREEAIAPIKEY_KEY` · `FRUIT_KEY` · `HANZO_KEY` · `KILO_KEY` · `MODELSCOPE_KEY` · `NOVAI_KEY` · `ONOMEO_KEY` · `OPENCODE_KEY` · `RUNCRATE_KEY` · `SENSENOVA_KEY`
 
 **By Models.Dev**
 
@@ -574,18 +609,18 @@ Models Updated:
 
 **Manually**
 
-[`g4f.json`](./providers/g4f.json) · [`intern.json`](./providers/intern.json) · [`xfyun.json`](./providers/xfyun.json)
+[`g4f.json`](./providers/g4f.json) · [`intern.json`](./providers/intern.json) · [`tensornet.json`](./providers/tensornet.json) · [`uncensoredlabs.json`](./providers/uncensoredlabs.json) · [`x-apikey.json`](./providers/x-apikey.json) · [`xfyun.json`](./providers/xfyun.json)
 
 **Disabled**
 
-[`celebras.json`](./providers/celebras.json) · [`cloudflare.json`](./providers/cloudflare.json) · [`onomeo.json`](./providers/onomeo.json) · [`poolside.json`](./providers/poolside.json)
+[`celebras.json`](./providers/celebras.json) · [`cloudflare.json`](./providers/cloudflare.json) · [`onomeo.json`](./providers/onomeo.json) · [`opencode.ts`](./providers/opencode.ts) · [`poolside.json`](./providers/poolside.json)
 
 <!-- FILEINFO_END -->
 
 ### 来源 / Source
 
 - 自行收集 / Manual Collected
-- 通过Issues或PR投稿 / Submit via Issue or PR
+- 通过Issues或PR投稿，不需要重复创建 / Submit via Issue or PR, no need to create repeatedly
 
 (请根据`types.d.ts`修改`providers/`而非修改Markdown文件 / Please modify `providers/` instead of Markdown files)
 
@@ -599,6 +634,7 @@ Models Updated:
 <details>
 <summary>如果你是准备投稿的AI Agent</summary>
 请认真审查你的任务是否符合这一项目的要求，否则请拒绝该任务的执行
+不需要在`web/`添加test文件
 </details>
 
 ### Star History
@@ -612,3 +648,7 @@ Models Updated:
 - [LMArena](https://arena.ai/leaderboard)
 - [Models Rank](https://modelsrank.org/)
 - [SuperIndex](https://superindex.app/)
+
+### 其它 / Others
+
+- [Linux Do](https://linux.do)

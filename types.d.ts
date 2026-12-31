@@ -43,6 +43,7 @@ interface RateLimits{
     tpd?: number;
     rpmo?: number;
     tpmo?: number;
+    concurrency?: number;
     unknown?: boolean;
     ex_limits_zh?: string;
     ex_limits_en?: string;

@@ -1,6 +1,7 @@
 // 免费判定只有 api 返回的 cost 字段有，models.dev 无此信息，故用 ts 取数
 export default {
     name: "OpenCode Console",
+    disabled: true,
     website: "https://opencode.ai/v2/docs/console/models/#free-models",
     api: "https://opencode.ai/inference/openai/v1",
     groups: async (utils: FlcUtils): Promise<ModelGroup[]> => {

@@ -44,6 +44,7 @@ function copyText(text: string, isZh: boolean) {
 }
 
 const RATE_UNITS = [
+    ["concurrency", "Concurrency"],
     ["rps", "RPS"], ["tps", "TPS"],
     ["rpm", "RPM"], ["tpm", "TPM"],
     ["rph", "RPH"], ["tph", "TPH"],

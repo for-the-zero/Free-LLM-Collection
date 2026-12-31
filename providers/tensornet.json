@@ -2,26 +2,18 @@
   "name": "TensorNet App",
   "website": "https://api.tensornet.app/",
   "api": "https://api.tensornet.app/v1",
-  "ex_tip_zh": "兼容 OpenAI，无需账号、银行卡或 API 密钥（可填任意文本）。FLOP 公共测试网运行期间免费。约每两天暂停一次，最长一小时（503）。通常响应时间为 3–25 秒，不支持工具调用或图片。",
-  "ex_tip_en": "OpenAI-compatible. No API key (any text works), account or card required. Free while the FLOP public test network runs. Pauses for up to an hour roughly every two days (503). Typical response time is 3–25 seconds. No tools or images.",
+  "ex_tip_zh": "无需注册，无需Key，不支持工具调用或图片",
+  "ex_tip_en": "No registration and key required, not support function calling and image input",
   "groups": [
     {
       "ratelimits": {
         "rpm": 6,
         "rpd": 200,
         "shared": false,
-        "ex_limits_zh": "每人最多 2 个并发请求，所有用户每日共 3,000 次。每次输入最多 24,000 字符。当前限制 https://api.tensornet.app/limits",
-        "ex_limits_en": "2 concurrent requests per person, 3,000 requests/day across all users. Up to 24,000 input characters per request. Current limits https://api.tensornet.app/limits"
+        "concurrency": 2
       },
       "models": {
-        "qwen/qwen3-14b": {
-          "thinking": [],
-          "ctx_length": 0,
-          "max_tokens": 1024,
-          "vision": false,
-          "video": false,
-          "audio": false
-        }
+        "qwen/qwen3-14b": "alibaba/qwen3-14b"
       }
     }
   ]
