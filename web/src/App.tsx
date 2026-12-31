@@ -13,11 +13,49 @@ import { M3eCard } from "@m3e/react/card";
 import { M3eButtonGroup } from "@m3e/react/button-group";
 import { M3eAssistChip } from "@m3e/react/chips";
 import { M3eTooltip, M3eRichTooltip } from "@m3e/react/tooltip";
-import flcJson from "../../flc.json";
 import { M3eSnackbar } from "@m3e/react/snackbar";
 import { M3eFormField } from "@m3e/react/form-field";
 
-const providers = Object.values(flcJson as unknown as FlcjsonType);
+const FLC_URLS = [
+    "https://cdn.jsdmirror.com/gh/for-the-zero/Free-LLM-Collection@main/flc.json",
+    "https://cdn.jsdelivr.net/gh/for-the-zero/Free-LLM-Collection@main/flc.json",
+    "https://raw.githubusercontent.com/for-the-zero/Free-LLM-Collection/refs/heads/main/flc.json",
+];
+
+function isObject(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isValidFlcJson(data: unknown): data is FlcjsonType {
+    if (!isObject(data)) return false;
+    return Object.values(data).every(provider => {
+        if (!isObject(provider)) return false;
+        const p = provider as Partial<FlcProvider>;
+        return typeof p.name === "string"
+            && typeof p.website === "string"
+            && Array.isArray(p.groups)
+            && p.groups.every(group => {
+                const g = group as Partial<ModelGroup>;
+                return g != null && isObject(g.ratelimits) && isObject(g.models);
+            });
+    });
+}
+
+export async function loadFlcJson(): Promise<FlcjsonType> {
+    let lastError: unknown;
+    for (const url of FLC_URLS) {
+        try {
+            const res = await fetch(url);
+            if (!res.ok) { lastError = new Error(`${url}: HTTP ${res.status}`); continue; }
+            const data = await res.json();
+            if (isValidFlcJson(data)) return data;
+            lastError = new Error(`${url}: invalid flc.json shape`);
+        } catch (error) {
+            lastError = error;
+        }
+    }
+    throw lastError ?? new Error("failed to load flc.json");
+}
 
 const KEYS_STORAGE = "flcweb_keys";
 
@@ -66,16 +104,17 @@ function niceMax(value: number) {
     return Math.ceil(value / (magnitude / 2)) * (magnitude / 2);
 }
 
-const LIVE_PROVIDERS = providers.filter(provider => !provider.disabled);
+function computeRangeMax(providers: FlcProvider[]): Record<FilterKey, number> {
+    const live = providers.filter(provider => !provider.disabled);
+    return {
+        models: niceMax(Math.max(...live.map(modelCount))),
+        ...Object.fromEntries(RATE_UNITS.map(([key]) => [key, niceMax(Math.max(0, ...live.flatMap(provider => provider.groups.map(group => group.ratelimits[key] ?? 0))))])),
+    } as Record<FilterKey, number>;
+}
 
-const RANGE_MAX = {
-    models: niceMax(Math.max(...LIVE_PROVIDERS.map(modelCount))),
-    ...Object.fromEntries(RATE_UNITS.map(([key]) => [key, niceMax(Math.max(0, ...LIVE_PROVIDERS.flatMap(provider => provider.groups.map(group => group.ratelimits[key] ?? 0))))])),
-} as Record<FilterKey, number>;
-
-function defaultFilters(): Record<FilterKey, FilterState> {
+function defaultFilters(rangeMax: Record<FilterKey, number>): Record<FilterKey, FilterState> {
     const keys = ["models", ...RATE_KEYS] as FilterKey[];
-    return Object.fromEntries(keys.map(key => [key, { on: false, unknown: false, lo: 0, hi: RANGE_MAX[key] }])) as Record<FilterKey, FilterState>;
+    return Object.fromEntries(keys.map(key => [key, { on: false, unknown: false, lo: 0, hi: rangeMax[key] }])) as Record<FilterKey, FilterState>;
 }
 
 function limitsText(limits: RateLimits, isZh: boolean) {
@@ -240,10 +279,12 @@ function FilterRow({ filterKey, label, state, max, isZh, withUnknown, onChange }
     </div>;
 }
 
-export function App() {
+export function App({ flc }: { flc: FlcjsonType }) {
+    const providers = Object.values(flc);
+    const rangeMax = computeRangeMax(providers);
     const [isZh, setLang] = useState(false);
     const [query, setQuery] = useState("");
-    const [filters, setFilters] = useState(defaultFilters);
+    const [filters, setFilters] = useState(() => defaultFilters(rangeMax));
     const [drawerMode, setDrawerMode] = useState<"filter" | "keys" | null>(null);
     const [keys, setKeys] = useState<KeysMap>(loadKeys);
     const [keyTarget, setKeyTarget] = useState<string | null>(null);
@@ -363,8 +404,8 @@ export function App() {
             </> : <>
                 <M3eHeading variant="headline" size="small">{isZh ? '筛选供应商' : 'Filter providers'}</M3eHeading>
                 <M3eDivider />
-                <FilterRow filterKey="models" label={isZh ? '模型数量' : 'Model count'} state={filters.models} max={RANGE_MAX.models} isZh={isZh} withUnknown={false} onChange={next => setFilters(prev => ({ ...prev, models: next }))} />
-                {RATE_UNITS.map(([key, label]) => <FilterRow key={key} filterKey={key} label={label} state={filters[key]} max={RANGE_MAX[key]} isZh={isZh} withUnknown onChange={next => setFilters(prev => ({ ...prev, [key]: next }))} />)}
+                <FilterRow filterKey="models" label={isZh ? '模型数量' : 'Model count'} state={filters.models} max={rangeMax.models} isZh={isZh} withUnknown={false} onChange={next => setFilters(prev => ({ ...prev, models: next }))} />
+                {RATE_UNITS.map(([key, label]) => <FilterRow key={key} filterKey={key} label={label} state={filters[key]} max={rangeMax[key]} isZh={isZh} withUnknown onChange={next => setFilters(prev => ({ ...prev, [key]: next }))} />)}
             </>}
         </div>
 
