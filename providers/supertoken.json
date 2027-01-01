@@ -2,20 +2,19 @@
   "name": "SuperToken",
   "website": "https://supertoken.id",
   "api": "https://api.supertoken.id/v1",
-  "ex_tip_zh": "兼容 OpenAI 与 Anthropic 双协议的多模型 API 中转平台（文档：https://supertoken.id/docs，定价：https://supertoken.id/pricing）；提供部分免费模型如 st/deepseek-v4.1-flash-free 与 st/MiniMaxAI/MiniMax-M2.7:FREE（非全站免费，具体可用状态与限额以官网价格页实时显示为准）；付费模型支持 USDT TRC20 / IDR 预付按量计费。",
-  "ex_tip_en": "OpenAI- and Anthropic-compatible multi-model AI API relay (docs: https://supertoken.id/docs, pricing: https://supertoken.id/pricing). Includes free models such as st/deepseek-v4.1-flash-free and st/MiniMaxAI/MiniMax-M2.7:FREE (not site-wide free; live availability and limits per pricing page); paid models support USDT TRC20 / IDR prepaid billing.",
+  "ex_tip_zh": "提供 OpenAI 兼容 API，部分模型可免费使用。需注册并创建个人 API Key；免费模型按账号每日分配额度。免费规则：https://supertoken.id/free/ ，模型目录：https://supertoken.id/models/ 。",
+  "ex_tip_en": "OpenAI-compatible API with a limited selection of free models. Register and create a personal API key. Free Models have a daily per-account allowance. See https://supertoken.id/free/ and https://supertoken.id/models/ .",
   "groups": [
     {
       "type": "manual_quick_ref",
       "ratelimits": {
         "unknown": true,
-        "ex_limits_zh": "免费模型限额以 https://supertoken.id/pricing 实时标注为准；开放官网注册，无需海外美元信用卡",
-        "ex_limits_en": "Free model limits per live https://supertoken.id/pricing page; open signup without USD credit card",
-        "shared": true
+        "shared": false,
+        "ex_limits_zh": "免费模型额度按账号每日刷新，00:00 UTC 重置；具体限制见 https://supertoken.id/free/ 。",
+        "ex_limits_en": "Free Models use a daily per-account allowance, resetting at 00:00 UTC. See https://supertoken.id/free/ for details."
       },
       "models": {
-        "st/deepseek-v4.1-flash-free": {},
-        "st/MiniMaxAI/MiniMax-M2.7:FREE": {}
+        "st/deepseek-ai/DeepSeek-V4-Flash-0731": ""
       }
     }
   ]
