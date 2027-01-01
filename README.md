@@ -66,7 +66,6 @@
 - **API:** [https://api.chatanywhere.tech](https://api.chatanywhere.tech)
 - **Rate Limits:** 100 Points Per Day + 50000 Points Per Week + ...
 - **Models:**
-  - `deepseek-chat`
   - `deepseek-v3.2`
   - `deepseek-v4-pro`
   - `deepseek-v4.1-flash`
@@ -156,20 +155,14 @@
 - **Models:**
   - `c/claude-haiku-5-5`
   - `c/cogview-3-flash`
-  - `c/deepseek-ai/DeepSeek-OCR`
   - `c/gemma-4-26b-a4b-it`
-  - `c/glm-4-flash-250414`
   - `c/glm-4.1v-thinking-flash`
   - `c/glm-4v-flash`
-  - `c/glm-z1-flash`
   - `c/google-gemma-4-31b-it`
   - `c/gpt-5.6-luna`
   - `c/MiniMax-M3.1-Flash`
   - `c/mistral-small-3-2-24b-instruct`
   - `c/nvidia-nemotron-3-5-lightning-30b-a3b`
-  - `c/Qwen/Qwen2.5-7B-Instruct`
-  - `c/tencent/Hunyuan-MT-7B`
-  - `c/THUDM/GLM-4-9B-0414`
 
 ### [G4F](https://g4f.dev/)
 
@@ -529,6 +522,14 @@
   - `Qwen/Qwen3-8B`
   - `Qwen/Qwen3.5-4B`
 
+### [SuperToken](https://supertoken.id)
+
+- **API:** [https://api.supertoken.id/v1](https://api.supertoken.id/v1)
+- **Rate Limits:** Free Models use a daily per-account allowance, resetting at 00:00 UTC. See https://supertoken.id/free/ for details.
+- **Tip:** 提供 OpenAI 兼容 API，部分模型可免费使用。需注册并创建个人 API Key；免费模型按账号每日分配额度。免费规则：https://supertoken.id/free/ ，模型目录：https://supertoken.id/models/ 。 / OpenAI-compatible API with a limited selection of free models. Register and create a personal API key. Free Models have a daily per-account allowance. See https://supertoken.id/free/ and https://supertoken.id/models/ .
+- **Models:**
+  - `st/deepseek-ai/DeepSeek-V4-Flash-0731`
+
 ### [TensorNet App](https://api.tensornet.app/)
 
 - **API:** [https://api.tensornet.app/v1](https://api.tensornet.app/v1)
@@ -553,7 +554,6 @@
   - `nvidia/nemotron-3.5-lightning-free`
   - `recursive/flint-v1.1`
   - `reflection/beam-contributor`
-  - `scaledown/toolcall`
   - `stealth/glyph-cluster`
 
 ### [X-APIKEY](https://x-apikey.com)
@@ -601,15 +601,13 @@ Models Updated:
 
 [`aibbs.json`](./providers/aibbs.json) · [`chatanywhere.json`](./providers/chatanywhere.json) · [`freeaiapikey.json`](./providers/freeaiapikey.json) · [`kilo.json`](./providers/kilo.json)
 
-> **`.env` keys**: `AIBBS_KEY` · `CHATANYWHERE_KEY` · `COHERE_KEY` · `FREEAIAPIKEY_KEY` · `FRUIT_KEY` · `HANZO_KEY` · `KILO_KEY` · `MODELSCOPE_KEY` · `NOVAI_KEY` · `ONOMEO_KEY` · `OPENCODE_KEY` · `RUNCRATE_KEY` · `SENSENOVA_KEY`
-
 **By Models.Dev**
 
 [`agnes.json`](./providers/agnes.json) · [`bigmodel.json`](./providers/bigmodel.json) · [`cohere.json`](./providers/cohere.json) · [`groq.json`](./providers/groq.json) · [`huggingface.json`](./providers/huggingface.json) · [`iteracompute.json`](./providers/iteracompute.json) · [`mistral.json`](./providers/mistral.json) · [`modelscope.json`](./providers/modelscope.json) · [`nvidia.json`](./providers/nvidia.json) · [`openrouter.json`](./providers/openrouter.json) · [`orcarouter.json`](./providers/orcarouter.json) · [`requesty.json`](./providers/requesty.json) · [`siliconflow.json`](./providers/siliconflow.json) · [`vercel.json`](./providers/vercel.json) · [`zai.json`](./providers/zai.json)
 
 **Manually**
 
-[`g4f.json`](./providers/g4f.json) · [`intern.json`](./providers/intern.json) · [`tensornet.json`](./providers/tensornet.json) · [`uncensoredlabs.json`](./providers/uncensoredlabs.json) · [`x-apikey.json`](./providers/x-apikey.json) · [`xfyun.json`](./providers/xfyun.json)
+[`g4f.json`](./providers/g4f.json) · [`intern.json`](./providers/intern.json) · [`supertoken.json`](./providers/supertoken.json) · [`tensornet.json`](./providers/tensornet.json) · [`uncensoredlabs.json`](./providers/uncensoredlabs.json) · [`x-apikey.json`](./providers/x-apikey.json) · [`xfyun.json`](./providers/xfyun.json)
 
 **Disabled**
 
