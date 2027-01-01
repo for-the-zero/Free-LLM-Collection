@@ -1,0 +1,21 @@
+{
+  "name": "SuperToken",
+  "website": "https://supertoken.id",
+  "api": "https://api.supertoken.id/v1",
+  "ex_tip_zh": "提供 OpenAI 兼容 API，部分模型可免费使用。需注册并创建个人 API Key；免费模型按账号每日分配额度。免费规则：https://supertoken.id/free/ ，模型目录：https://supertoken.id/models/ 。",
+  "ex_tip_en": "OpenAI-compatible API with a limited selection of free models. Register and create a personal API key. Free Models have a daily per-account allowance. See https://supertoken.id/free/ and https://supertoken.id/models/ .",
+  "groups": [
+    {
+      "type": "manual_quick_ref",
+      "ratelimits": {
+        "unknown": true,
+        "shared": false,
+        "ex_limits_zh": "免费模型额度按账号每日刷新，00:00 UTC 重置；具体限制见 https://supertoken.id/free/ 。",
+        "ex_limits_en": "Free Models use a daily per-account allowance, resetting at 00:00 UTC. See https://supertoken.id/free/ for details."
+      },
+      "models": {
+        "st/deepseek-ai/DeepSeek-V4-Flash-0731": ""
+      }
+    }
+  ]
+}
