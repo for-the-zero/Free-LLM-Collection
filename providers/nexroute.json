@@ -1,0 +1,24 @@
+{
+  "name": "NexRoute",
+  "website": "https://nexroute.run",
+  "api": "https://nexroute.run/v1",
+  "ex_tip_zh": "OpenAI 兼容 API 网关（聊天、向量、图像、语音）。仅需邮箱注册并创建个人 API Key，无需手机、KYC 或银行卡；另有永久免费层，每日额度按账号计算，00:00 UTC 重置。免费规则：https://nexroute.run/docs#docs-9 ，模型目录：https://nexroute.run/v1/models 。其余模型按量付费，无订阅。",
+  "ex_tip_en": "An OpenAI-compatible API gateway (chat, embeddings, images, audio). Sign-up is by e-mail only — no phone, no KYC, no card — and a personal API key is created in the dashboard. It has a permanent free tier with a daily per-account allowance, reset at 00:00 UTC. Free tier: https://nexroute.run/docs#docs-9 , catalog: https://nexroute.run/v1/models . The other models are pay-as-you-go, with no subscription.",
+  "groups": [
+    {
+      "type": "manual_quick_ref",
+      "ratelimits": {
+        "rps": 1,
+        "rpd": 200,
+        "tpd": 100000,
+        "shared": false,
+        "ex_limits_zh": "免费层永久有效：每日 100,000 token / 200 次请求，每秒 1 次请求，单次输出上限 2048 token；00:00 UTC 重置。额度用尽后，账户有余额则按量计费，否则返回 429。详见 https://nexroute.run/docs#docs-9 。",
+        "ex_limits_en": "The free tier is permanent: 100,000 tokens / 200 requests a day, 1 request a second, an answer cut at 2048 tokens; reset at 00:00 UTC. Past the allowance a request is billed pay-as-you-go when the account has a balance, and answered with a 429 when it has none. See https://nexroute.run/docs#docs-9 ."
+      },
+      "models": {
+        "granite-4.0-h-micro": "",
+        "bge-base-en-v1.5": ""
+      }
+    }
+  ]
+}
